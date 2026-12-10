@@ -23,6 +23,12 @@
             probe.src = './icon/icon.ico';
         })();
     </script>
+        <!-- Google Identity Services (Sign in with Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Firebase Modular / Compat SDK for optional real-time anti-fraud Firestore persistence -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <title>Best of Wuthering Waves 2026 by Ku-Bot Factory</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -157,14 +163,30 @@
                 </div>
             </button>
 
-            <!-- Right: Progress & Summary -->
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="flex items-center gap-2 px-3 py-1 bg-black/10 border border-black/20 text-xs text-black">
+            <!-- Right: Google User Status, Progress & Summary -->
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <!-- Signed-in User Chip -->
+                <div id="header-user-chip" class="hidden items-center gap-2 pl-1.5 pr-2.5 py-1 bg-black/15 border border-black/25 text-xs text-black max-w-[180px] sm:max-w-[240px]">
+                    <img id="header-user-avatar" src="" alt="User" referrerpolicy="no-referrer" class="w-5 h-5 rounded-full object-cover border border-black/30 shrink-0">
+                    <span id="header-user-name" class="font-bold truncate text-[11px] sm:text-xs">Account</span>
+                    <button type="button" onclick="signOutGoogleUser()" title="ออกจากระบบบัญชี Google" class="ml-0.5 text-black/70 hover:text-black transition-colors cursor-pointer shrink-0">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Header Sign-in trigger when logged out -->
+                <button id="header-signin-btn" type="button" onclick="openAuthGateModal()" class="px-2.5 py-1 bg-black/10 hover:bg-black/20 border border-black/25 text-[11px] sm:text-xs font-bold text-black transition-all flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">ยืนยันตัวตน Google</span>
+                    <span class="md:hidden">Sign in</span>
+                </button>
+
+                <div class="flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-black/10 border border-black/20 text-xs text-black">
                     <span class="text-black/80 font-semibold hidden sm:inline">โหวตแล้ว:</span>
                     <span id="header-progress-text" class="text-black font-extrabold">0 / 14</span>
                 </div>
 
-                <button type="button" onclick="toggleSummaryView()" class="px-3.5 py-1.5 bg-black hover:bg-black/85 text-[#F5C542] border border-black text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                <button type="button" onclick="toggleSummaryView()" class="px-3 sm:px-3.5 py-1.5 bg-black hover:bg-black/85 text-[#F5C542] border border-black text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
                     <i data-lucide="award" class="w-3.5 h-3.5"></i>
                     <span>สรุปผลโหวต</span>
                 </button>
@@ -202,15 +224,47 @@
                         <!-- 14 Square Tiles injected via JS -->
                     </div>
 
+                    <!-- Anti-Spam Google Verification Status Bar -->
+                    <div id="landing-auth-status-box" class="mt-7 w-full max-w-xl mx-auto px-4 py-3 bg-tethys-surface/95 backdrop-blur-md border border-tethys-gold/35 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="landing-auth-icon-wrap" class="w-9 h-9 shrink-0 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <div id="landing-auth-title" class="text-xs sm:text-sm font-bold text-white truncate">
+                                    ระบบป้องกันการปั๊มโหวต (1 บัญชี Google / 1 สิทธิ์โหวต)
+                                </div>
+                                <div id="landing-auth-desc" class="text-[11px] text-tethys-muted truncate">
+                                    กรุณาเข้าสู่ระบบด้วยบัญชี Google เพื่อยืนยันตัวตนก่อนเริ่มลงคะแนน
+                                </div>
+                            </div>
+                        </div>
+                        <button id="btn-landing-switch-account" type="button" onclick="openAuthGateModal()"
+                            class="hidden shrink-0 px-3 py-1.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-[11px] font-semibold text-tethys-gold transition-colors cursor-pointer">
+                            เปลี่ยนบัญชี
+                        </button>
+                    </div>
+
                     <!-- Start / Continue Voting CTA Button -->
-                    <div class="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
-                        <button id="btn-landing-start" type="button" onclick="openPreVoteWarningModal()"
-                            class="px-9 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#051009] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer">
+                    <div class="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
+                        <button id="btn-landing-google-signin" type="button" onclick="openAuthGateModal()"
+                            class="px-8 py-3.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-[#1F1F1F] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-black/40 transition-all flex items-center justify-center gap-3 cursor-pointer">
+                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                            </svg>
+                            <span>Sign in with Google เพื่อเริ่มโหวต</span>
+                        </button>
+
+                        <button id="btn-landing-start" type="button" onclick="handleStartVotingClick()"
+                            class="hidden px-9 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#051009] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 transition-all items-center justify-center gap-2.5 cursor-pointer">
                             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
                             <span>เริ่มโหวต (START VOTING)</span>
                         </button>
 
-                        <button id="btn-landing-continue" type="button" onclick="enterVotingInterface()"
+                        <button id="btn-landing-continue" type="button" onclick="handleContinueVotingClick()"
                             class="hidden px-9 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#051009] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 transition-all items-center justify-center gap-2.5 cursor-pointer">
                             <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
                             <span id="btn-landing-continue-text">ดำเนินการโหวตต่อ</span>
@@ -284,22 +338,21 @@
                     <div>
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-tethys-gold text-[#080B10] text-xs font-extrabold uppercase mb-2">
                             <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-                            <span>BALLOT SUMMARY 2026</span>
+                            <span>VERIFIED BALLOT SUMMARY 2026</span>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-extrabold text-white">
                             สรุปรายชื่อผู้ชนะในใจของคุณ
                         </h2>
-                        <p class="text-xs sm:text-sm text-tethys-muted mt-1">
+                        <p id="summary-voter-identity" class="text-xs sm:text-sm text-tethys-muted mt-1">
                             Best of Wuthering Waves 2026 by Ku-Bot Factory
                         </p>
                     </div>
 
                     <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="resetDemoVotes()"
-                            class="px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-semibold text-rose-300 transition-colors flex items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>รีเซ็ตการโหวต</span>
-                        </button>
+                        <div id="summary-lock-badge" class="px-3.5 py-2 bg-emerald-500/10 border border-emerald-500/30 text-xs font-semibold text-emerald-300 flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            <span>ผูกสิทธิ์กับบัญชี Google แล้ว</span>
+                        </div>
                     </div>
                 </div>
 
@@ -340,6 +393,75 @@
 
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- GOOGLE SIGN-IN ANTI-SPAM GATE MODAL                       -->
+    <!-- ========================================================= -->
+    <div id="google-auth-modal" onclick="if(event.target===this) closeAuthGateModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
+        <div class="bg-tethys-surface border border-tethys-gold/45 max-w-md w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
+            <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
+
+            <div class="p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-tethys-gold">ANTI-SPAM VERIFICATION</div>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">ยืนยันตัวตนด้วย Google</h3>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeAuthGateModal()" class="w-8 h-8 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-tethys-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="p-4 bg-tethys-bg/90 border border-tethys-border text-xs text-slate-200 leading-relaxed space-y-2">
+                    <p class="font-semibold text-tethys-gold">
+                        เงื่อนไขการลงคะแนนโหวต (1 บัญชี Google = 1 สิทธิ์โหวต)
+                    </p>
+                    <ul class="list-disc pl-4 space-y-1 text-tethys-muted">
+                        <li>ระบบจะผูกผลการโหวตทั้งหมด 14 สาขาเข้ากับรหัสบัญชี Google ของคุณโดยตรง</li>
+                        <li>หากบัญชีนี้เคยยืนยันผลโหวตไปแล้ว ระบบจะโหลดสถานะเดิมและไม่อนุญาตให้โหวตซ้ำ</li>
+                        <li>เราใช้เฉพาะชื่อ รูปโปรไฟล์ และอีเมลเพื่อตรวจสอบสิทธิ์เท่านั้น</li>
+                    </ul>
+                </div>
+
+                <!-- Real Google Identity Services Button Container -->
+                <div class="mt-5 flex flex-col items-center justify-center">
+                    <div id="gis-button-container" class="w-full flex items-center justify-center min-h-[44px]"></div>
+
+                    <!-- Fallback / Demo Account Selector when GOOGLE_CLIENT_ID is not yet configured -->
+                    <div id="gis-unconfigured-panel" class="hidden w-full mt-2 space-y-3">
+                        <div class="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+                            <strong>โหมดทดสอบ (ยังไม่ได้ใส่ Google Client ID จริง):</strong><br>
+                            หากต้องการใช้ปุ่ม Google OAuth จริงบนโดเมนของคุณ ให้ใส่ค่า <code class="text-tethys-gold">GOOGLE_CLIENT_ID</code> ในโค้ดด้านล่าง หรือเลือกจำลองบัญชี Google ด้านล่างเพื่อทดสอบระบบล็อกโหวต 1 บัญชีต่อ 1 สิทธิ์
+                        </div>
+
+                        <div class="space-y-2">
+                            <button type="button" onclick="signInWithDemoGoogleAccount('rover.01@gmail.com', 'Rover (Wuthering Player)')"
+                                class="w-full px-4 py-2.5 bg-white hover:bg-slate-100 text-[#1F1F1F] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+                                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                                </svg>
+                                <span>เข้าสู่ระบบจำลอง: rover.01@gmail.com</span>
+                            </button>
+
+                            <button type="button" onclick="signInWithDemoGoogleAccount('kubot.fan2026@gmail.com', 'Ku-Bot Supporter')"
+                                class="w-full px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <i data-lucide="user-check" class="w-4 h-4 text-tethys-gold"></i>
+                                <span>สลับทดสอบอีกบัญชี: kubot.fan2026@gmail.com</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ========================================================= -->
     <!-- PRE-VOTE WARNING MODAL                                    -->
@@ -675,14 +797,286 @@
         ];
 
         // =========================================================================
-        // 2. IN-MEMORY STATE & AUTO YOUTUBE EMBED RESOLVER (ERROR 153 FIX)
+        // 2. GOOGLE SIGN-IN CONFIG, PER-ACCOUNT VOTE STORE & YOUTUBE RESOLVER
         // =========================================================================
+        // [CONFIG] ใส่ Google OAuth 2.0 Client ID ของคุณที่นี่เมื่อนำขึ้นเว็บจริง
+        // สร้างได้ที่ https://console.cloud.google.com/apis/credentials (Authorized JavaScript origins = โดเมนเว็บของคุณ)
+        const GOOGLE_CLIENT_ID = "366643402367-u0asb6h054b2s0fdq2h06a5bjkir5qr7.apps.googleusercontent.com";
+
+        // [OPTIONAL FIREBASE CONFIG] หากต้องการเก็บผลโหวตลงฐานข้อมูลกลาง Firestore เพื่อกันการล้าง Cache/เปลี่ยนเครื่อง
+        // ให้ใส่ค่า firebaseConfig ของคุณที่นี่ (หากเว้นว่าง ระบบจะผูกสิทธิ์กับบัญชี Google ในเบราว์เซอร์ให้อัตโนมัติ)
+        const FIREBASE_CONFIG = null;
+        /* ตัวอย่าง:
+        const FIREBASE_CONFIG = {
+            apiKey: "...",
+            authDomain: "...",
+            projectId: "..."
+        };
+        */
+
+        const STORAGE_KEY_SESSION = 'ww2026_google_session_v1';
+        const STORAGE_KEY_BALLOTS = 'ww2026_account_ballots_v1';
+
+        let firestoreDb = null;
+        if (FIREBASE_CONFIG && window.firebase) {
+            try {
+                if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+                firestoreDb = firebase.firestore();
+            } catch (err) {
+                console.warn('Firebase init skipped:', err);
+            }
+        }
+
         let demoState = {
+            currentUser: null, // { sub, email, name, picture, isDemo }
             currentCategoryIndex: 0,
             hasAcknowledgedWarning: false,
             votes: {},
             draftSelections: {}
         };
+
+        function decodeJwtPayload(token) {
+            try {
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonPayload = decodeURIComponent(
+                    atob(base64)
+                        .split('')
+                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                        .join('')
+                );
+                return JSON.parse(jsonPayload);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function getAllStoredBallots() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY_BALLOTS) || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveAccountBallotToStorage(user, ballotPayload) {
+            if (!user || !user.sub) return;
+            const all = getAllStoredBallots();
+            all[user.sub] = {
+                email: user.email,
+                name: user.name,
+                hasAcknowledgedWarning: !!ballotPayload.hasAcknowledgedWarning,
+                votes: ballotPayload.votes || {},
+                updatedAt: new Date().toISOString()
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY_BALLOTS, JSON.stringify(all));
+            } catch (_) {}
+
+            // Optional Firestore cloud anti-spam sync (1 Google UID = 1 Document)
+            if (firestoreDb && !user.isDemo) {
+                firestoreDb.collection('ww2026_ballots').doc(user.sub).set({
+                    sub: user.sub,
+                    email: user.email,
+                    name: user.name,
+                    votes: ballotPayload.votes || {},
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }).catch(err => console.warn('Firestore sync error:', err));
+            }
+        }
+
+        async function loadAccountBallotRecord(user) {
+            if (!user || !user.sub) return null;
+            // Check Firestore first if configured
+            if (firestoreDb && !user.isDemo) {
+                try {
+                    const snap = await firestoreDb.collection('ww2026_ballots').doc(user.sub).get();
+                    if (snap.exists) {
+                        const data = snap.data();
+                        return {
+                            hasAcknowledgedWarning: true,
+                            votes: data.votes || {}
+                        };
+                    }
+                } catch (err) {
+                    console.warn('Firestore read fallback to localStorage:', err);
+                }
+            }
+            const all = getAllStoredBallots();
+            return all[user.sub] || null;
+        }
+
+        function isGoogleClientConfigured() {
+            return (
+                GOOGLE_CLIENT_ID &&
+                !GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID') &&
+                (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+            );
+        }
+
+        function initGoogleIdentityServices() {
+            if (!isGoogleClientConfigured()) return;
+            if (!window.google || !google.accounts || !google.accounts.id) return;
+
+            google.accounts.id.initialize({
+                client_id: GOOGLE_CLIENT_ID,
+                callback: handleGoogleCredentialResponse,
+                auto_select: false,
+                cancel_on_tap_outside: true
+            });
+        }
+
+        async function handleGoogleCredentialResponse(response) {
+            const payload = decodeJwtPayload(response.credential);
+            if (!payload || !payload.sub) {
+                showToast('ไม่สามารถอ่านข้อมูลบัญชี Google ได้ กรุณาลองใหม่', 'error');
+                return;
+            }
+            const userObj = {
+                sub: payload.sub,
+                email: payload.email || '',
+                name: payload.name || payload.email || 'Google User',
+                picture: payload.picture || '',
+                isDemo: false
+            };
+            await applySignedInUser(userObj);
+        }
+
+        async function signInWithDemoGoogleAccount(email, name) {
+            const avatarSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#F5C542"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="28" fill="#080B10">${name.charAt(0).toUpperCase()}</text></svg>`
+            )}`;
+            await applySignedInUser({
+                sub: 'google_' + email.toLowerCase(),
+                email,
+                name,
+                picture: avatarSvg,
+                isDemo: true
+            });
+        }
+
+        async function applySignedInUser(userObj) {
+            demoState.currentUser = userObj;
+            demoState.draftSelections = {};
+            try {
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(userObj));
+            } catch (_) {}
+
+            const existingRecord = await loadAccountBallotRecord(userObj);
+            if (existingRecord) {
+                demoState.votes = existingRecord.votes || {};
+                demoState.hasAcknowledgedWarning = !!existingRecord.hasAcknowledgedWarning || Object.keys(demoState.votes).length > 0;
+            } else {
+                demoState.votes = {};
+                demoState.hasAcknowledgedWarning = false;
+            }
+
+            closeAuthGateModal();
+            updateAuthUI();
+            updateProgressUI();
+
+            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
+            if (lockedCount === CATEGORIES.length) {
+                showToast(`บัญชี ${userObj.email} โหวตครบทั้ง 14 สาขาแล้ว กำลังแสดงใบสรุปผลโหวต`, 'info');
+                showSummaryView();
+            } else if (lockedCount > 0) {
+                showToast(`ยินดีต้อนรับกลับ ${userObj.name} • โหลดประวัติโหวตเดิม (${lockedCount}/14 สาขา) แล้ว`, 'success');
+                showLandingView();
+            } else {
+                showToast(`ยืนยันตัวตนด้วยบัญชี ${userObj.email} สำเร็จ`, 'success');
+                showLandingView();
+            }
+        }
+
+        function signOutGoogleUser() {
+            if (window.google && google.accounts && google.accounts.id) {
+                try { google.accounts.id.disableAutoSelect(); } catch (_) {}
+            }
+            demoState.currentUser = null;
+            demoState.votes = {};
+            demoState.draftSelections = {};
+            demoState.hasAcknowledgedWarning = false;
+            demoState.currentCategoryIndex = 0;
+
+            try {
+                localStorage.removeItem(STORAGE_KEY_SESSION);
+            } catch (_) {}
+
+            updateAuthUI();
+            updateProgressUI();
+            showToast('ออกจากระบบบัญชี Google เรียบร้อยแล้ว', 'info');
+            showLandingView();
+        }
+
+        function openAuthGateModal() {
+            const modal = document.getElementById('google-auth-modal');
+            const gisContainer = document.getElementById('gis-button-container');
+            const unconfiguredPanel = document.getElementById('gis-unconfigured-panel');
+
+            gisContainer.innerHTML = '';
+            if (isGoogleClientConfigured() && window.google && google.accounts && google.accounts.id) {
+                unconfiguredPanel.classList.add('hidden');
+                google.accounts.id.renderButton(gisContainer, {
+                    theme: 'filled_black',
+                    size: 'large',
+                    shape: 'rectangular',
+                    text: 'signin_with',
+                    width: 320,
+                    locale: 'th'
+                });
+            } else {
+                unconfiguredPanel.classList.remove('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAuthGateModal() {
+            const modal = document.getElementById('google-auth-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateAuthUI() {
+            const user = demoState.currentUser;
+            const headerChip = document.getElementById('header-user-chip');
+            const headerSigninBtn = document.getElementById('header-signin-btn');
+            const landingTitle = document.getElementById('landing-auth-title');
+            const landingDesc = document.getElementById('landing-auth-desc');
+            const switchBtn = document.getElementById('btn-landing-switch-account');
+
+            if (user) {
+                headerSigninBtn.classList.add('hidden');
+                headerChip.classList.remove('hidden');
+                headerChip.classList.add('flex');
+                document.getElementById('header-user-name').textContent = user.name;
+                const avatarEl = document.getElementById('header-user-avatar');
+                avatarEl.src = user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=080B10&color=F5C542`;
+
+                landingTitle.textContent = `ยืนยันตัวตนแล้ว: ${user.name}`;
+                landingDesc.textContent = `ผูกสิทธิ์โหวตกับบัญชี ${user.email} (1 บัญชี / 1 สิทธิ์)`;
+                switchBtn.classList.remove('hidden');
+            } else {
+                headerChip.classList.add('hidden');
+                headerChip.classList.remove('flex');
+                headerSigninBtn.classList.remove('hidden');
+
+                landingTitle.textContent = 'ระบบป้องกันการปั๊มโหวต (1 บัญชี Google / 1 สิทธิ์โหวต)';
+                landingDesc.textContent = 'กรุณาเข้าสู่ระบบด้วยบัญชี Google เพื่อยืนยันตัวตนก่อนเริ่มลงคะแนน';
+                switchBtn.classList.add('hidden');
+            }
+        }
+
+        function requireGoogleAuth() {
+            if (!demoState.currentUser) {
+                showToast('กรุณา Sign in with Google ก่อนดำเนินการโหวต', 'error');
+                openAuthGateModal();
+                return false;
+            }
+            return true;
+        }
 
         function extractYouTubeId(input) {
             if (!input) return '';
@@ -842,7 +1236,24 @@
         // =========================================================================
         // 3. VIEW NAVIGATION & LANDING 14 SQUARE SHARP TILES
         // =========================================================================
-        function initApp() {
+        async function initApp() {
+            initGoogleIdentityServices();
+            window.addEventListener('load', initGoogleIdentityServices);
+
+            // Restore active Google session if present
+            try {
+                const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
+                if (savedSession && savedSession.sub) {
+                    demoState.currentUser = savedSession;
+                    const existingRecord = await loadAccountBallotRecord(savedSession);
+                    if (existingRecord) {
+                        demoState.votes = existingRecord.votes || {};
+                        demoState.hasAcknowledgedWarning = !!existingRecord.hasAcknowledgedWarning || Object.keys(demoState.votes).length > 0;
+                    }
+                }
+            } catch (_) {}
+
+            updateAuthUI();
             updateProgressUI();
             showLandingView();
             lucide.createIcons();
@@ -880,21 +1291,36 @@
             renderLandingCategoriesGrid();
 
             const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
+            const googleSignInBtn = document.getElementById('btn-landing-google-signin');
             const startBtn = document.getElementById('btn-landing-start');
             const continueBtn = document.getElementById('btn-landing-continue');
             const continueText = document.getElementById('btn-landing-continue-text');
 
-            if (lockedCount > 0 || demoState.hasAcknowledgedWarning) {
+            if (!demoState.currentUser) {
+                googleSignInBtn.classList.remove('hidden');
+                googleSignInBtn.classList.add('flex');
                 startBtn.classList.add('hidden');
-                continueBtn.classList.remove('hidden');
-                continueBtn.classList.add('flex');
-                continueText.textContent = lockedCount === CATEGORIES.length
-                    ? 'ดูสรุปผลโหวตทั้งหมด'
-                    : `ดำเนินการโหวตต่อ (${lockedCount} / ${CATEGORIES.length})`;
-            } else {
-                startBtn.classList.remove('hidden');
+                startBtn.classList.remove('flex');
                 continueBtn.classList.add('hidden');
                 continueBtn.classList.remove('flex');
+            } else {
+                googleSignInBtn.classList.add('hidden');
+                googleSignInBtn.classList.remove('flex');
+
+                if (lockedCount > 0 || demoState.hasAcknowledgedWarning) {
+                    startBtn.classList.add('hidden');
+                    startBtn.classList.remove('flex');
+                    continueBtn.classList.remove('hidden');
+                    continueBtn.classList.add('flex');
+                    continueText.textContent = lockedCount === CATEGORIES.length
+                        ? 'ดูสรุปผลโหวตทั้งหมด'
+                        : `ดำเนินการโหวตต่อ (${lockedCount} / ${CATEGORIES.length})`;
+                } else {
+                    startBtn.classList.remove('hidden');
+                    startBtn.classList.add('flex');
+                    continueBtn.classList.add('hidden');
+                    continueBtn.classList.remove('flex');
+                }
             }
 
             lucide.createIcons();
@@ -923,13 +1349,34 @@
             document.getElementById('btn-accept-warning').disabled = !checked;
         }
 
+        function handleStartVotingClick() {
+            if (!requireGoogleAuth()) return;
+            openPreVoteWarningModal();
+        }
+
+        function handleContinueVotingClick() {
+            if (!requireGoogleAuth()) return;
+            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
+            if (lockedCount === CATEGORIES.length) {
+                showSummaryView();
+            } else {
+                enterVotingInterface();
+            }
+        }
+
         function acceptWarningAndStart() {
+            if (!requireGoogleAuth()) return;
             demoState.hasAcknowledgedWarning = true;
+            saveAccountBallotToStorage(demoState.currentUser, {
+                hasAcknowledgedWarning: true,
+                votes: demoState.votes
+            });
             closePreVoteWarningModal();
             enterVotingInterface();
         }
 
         function enterVotingInterface() {
+            if (!requireGoogleAuth()) return;
             document.getElementById('landing-section').classList.add('hidden');
             document.getElementById('landing-section').classList.remove('flex');
             document.getElementById('summary-section').classList.add('hidden');
@@ -1198,6 +1645,7 @@
         // 6. SELECTION & LOCKING LOGIC
         // =========================================================================
         function selectNominee(categoryId, nomineeName) {
+            if (!requireGoogleAuth()) return;
             if (demoState.votes[categoryId]?.locked) return;
             demoState.draftSelections[categoryId] = nomineeName;
             renderCurrentCategory();
@@ -1234,6 +1682,7 @@
         }
 
         function confirmCategoryVote() {
+            if (!requireGoogleAuth()) return;
             const cat = CATEGORIES[demoState.currentCategoryIndex];
             if (demoState.votes[cat.id]?.locked) return;
 
@@ -1245,12 +1694,19 @@
 
             demoState.votes[cat.id] = {
                 nominee: chosen,
-                locked: true
+                locked: true,
+                votedAt: new Date().toISOString()
             };
             delete demoState.draftSelections[cat.id];
 
+            // Save locked vote directly to this Google account's record
+            saveAccountBallotToStorage(demoState.currentUser, {
+                hasAcknowledgedWarning: true,
+                votes: demoState.votes
+            });
+
             updateProgressUI();
-            showToast(`ล็อกผลโหวต "${chosen}" ในสาขา ${cat.title} เรียบร้อยแล้ว`, 'success');
+            showToast(`บันทึกและล็อกผลโหวต "${chosen}" ในบัญชี ${demoState.currentUser.email} แล้ว`, 'success');
 
             const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
 
@@ -1283,6 +1739,7 @@
         }
 
         function showSummaryView() {
+            if (!requireGoogleAuth()) return;
             hideHoverPreview();
             document.getElementById('landing-section').classList.add('hidden');
             document.getElementById('landing-section').classList.remove('flex');
@@ -1292,6 +1749,11 @@
             const summarySec = document.getElementById('summary-section');
             summarySec.classList.remove('hidden');
             summarySec.classList.add('flex');
+
+            const voterInfoEl = document.getElementById('summary-voter-identity');
+            if (voterInfoEl && demoState.currentUser) {
+                voterInfoEl.textContent = `ผู้ลงคะแนน: ${demoState.currentUser.name} (${demoState.currentUser.email})`;
+            }
 
             const list = document.getElementById('summary-list');
             list.innerHTML = '';
@@ -1334,6 +1796,7 @@
         }
 
         function backToCategories() {
+            if (!requireGoogleAuth()) return;
             document.getElementById('landing-section').classList.add('hidden');
             document.getElementById('landing-section').classList.remove('flex');
             document.getElementById('summary-section').classList.add('hidden');
