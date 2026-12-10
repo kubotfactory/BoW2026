@@ -802,7 +802,7 @@
         // =========================================================================
         // [CONFIG] ใส่ Google OAuth 2.0 Client ID ของคุณที่นี่เมื่อนำขึ้นเว็บจริง
         // สร้างได้ที่ https://console.cloud.google.com/apis/credentials (Authorized JavaScript origins = โดเมนเว็บของคุณ)
-        const GOOGLE_CLIENT_ID = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com";
+        const GOOGLE_CLIENT_ID = "366643402367-u0asb6h054b2s0fdq2h06a5bjkir5qr7.apps.googleusercontent.com";
 
         // [OPTIONAL FIREBASE CONFIG] หากต้องการเก็บผลโหวตลงฐานข้อมูลกลาง Firestore เพื่อกันการล้าง Cache/เปลี่ยนเครื่อง
         // ให้ใส่ค่า firebaseConfig ของคุณที่นี่ (หากเว้นว่าง ระบบจะผูกสิทธิ์กับบัญชี Google ในเบราว์เซอร์ให้อัตโนมัติ)
@@ -815,9 +815,9 @@
         };
         */
 
-        // [TEST MODE] LocalStorage disabled so you can test voting repeatedly.
-        // Votes are kept only in memory (memoryBallotsByAccount) during the current page session.
-        const memoryBallotsByAccount = {};
+        // [TEST MODE] Keep Google Login session in localStorage,
+        // but DO NOT persist votes so you can test voting repeatedly without re-logging in.
+        const STORAGE_KEY_SESSION = 'ww2026_google_session_v1';
 
         let firestoreDb = null;
         if (FIREBASE_CONFIG && window.firebase) {
@@ -854,19 +854,12 @@
         }
 
         function saveAccountBallotToStorage(user, ballotPayload) {
-            if (!user || !user.sub) return;
-            memoryBallotsByAccount[user.sub] = {
-                email: user.email,
-                name: user.name,
-                hasAcknowledgedWarning: !!ballotPayload.hasAcknowledgedWarning,
-                votes: ballotPayload.votes || {},
-                updatedAt: new Date().toISOString()
-            };
+            // Disabled in test mode: votes are not saved so the same account can vote repeatedly
         }
 
         async function loadAccountBallotRecord(user) {
-            if (!user || !user.sub) return null;
-            return memoryBallotsByAccount[user.sub] || null;
+            // Disabled in test mode: always return null so the account starts fresh
+            return null;
         }
 
         function isGoogleClientConfigured() {
@@ -921,7 +914,9 @@
         async function applySignedInUser(userObj) {
             demoState.currentUser = userObj;
             demoState.draftSelections = {};
-
+            try {
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(userObj));
+            } catch (_) {}
 
             const existingRecord = await loadAccountBallotRecord(userObj);
             if (existingRecord) {
@@ -959,7 +954,9 @@
             demoState.hasAcknowledgedWarning = false;
             demoState.currentCategoryIndex = 0;
 
-
+            try {
+                localStorage.removeItem(STORAGE_KEY_SESSION);
+            } catch (_) {}
 
             updateAuthUI();
             updateProgressUI();
@@ -1199,7 +1196,13 @@
             initGoogleIdentityServices();
             window.addEventListener('load', initGoogleIdentityServices);
 
-
+            // Restore active Google login session across refreshes (without restoring votes)
+            try {
+                const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
+                if (savedSession && savedSession.sub) {
+                    demoState.currentUser = savedSession;
+                }
+            } catch (_) {}
 
             updateAuthUI();
             updateProgressUI();
@@ -1757,15 +1760,11 @@
         }
 
         function resetDemoVotes() {
-            Object.keys(memoryBallotsByAccount).forEach(k => delete memoryBallotsByAccount[k]);
-            demoState = {
-                currentCategoryIndex: 0,
-                hasAcknowledgedWarning: demoState.hasAcknowledgedWarning,
-                votes: {},
-                draftSelections: {}
-            };
+            demoState.currentCategoryIndex = 0;
+            demoState.votes = {};
+            demoState.draftSelections = {};
             updateProgressUI();
-            showToast('รีเซ็ตข้อมูลการโหวตทั้งหมดเรียบร้อยแล้ว', 'info');
+            showToast('รีเซ็ตข้อมูลการโหวตทั้งหมดเรียบร้อยแล้ว (ยังคงล็อกอินอยู่)', 'info');
             showLandingView();
         }
 
