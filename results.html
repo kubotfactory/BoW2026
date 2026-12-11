@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>คะแนนรวม · Best of Wuthering Waves 2026</title>
+    <script src="./ballot-config.js"></script>
+    <script src="https://accounts.google.com/gsi/client" defer></script>
+    <style>
+        :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+        body { background: #080b10; color: #f8fafc; margin: 0; }
+        header { border-bottom: 1px solid #343022; }
+        .wrap { max-width: 1100px; margin: auto; padding: 1.5rem; }
+        .eyebrow { color: #f5c542; font-size: .85rem; font-weight: 700; margin: 0; }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: .3rem 0 0; }
+        h2 { font-size: 1.05rem; margin: 0; }
+        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+        .status { color: #c2cbd9; margin: 0; }
+        button { border: 0; padding: .6rem 1rem; background: #f5c542; color: #080b10; font: inherit; font-weight: 700; cursor: pointer; }
+        button:disabled { opacity: .65; cursor: wait; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        article { border: 1px solid #2a3341; background: #0f141d; padding: 1rem; }
+        article p { color: #a4b0c2; margin: .3rem 0 .65rem; font-size: .9rem; }
+        table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+        th, td { padding: .48rem 0; border-top: 1px solid #26303e; text-align: left; }
+        th:last-child, td:last-child { padding-left: .8rem; text-align: right; font-variant-numeric: tabular-nums; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="wrap">
+            <p class="eyebrow">Best of Wuthering Waves 2026</p>
+            <h1>คะแนนโหวตรวม</h1>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="actions">
+            <div id="sign-in"></div>
+            <button id="refresh" type="button" hidden>อัปเดตคะแนน</button>
+            <p id="status" class="status" role="status">เข้าสู่ระบบด้วยบัญชี Google ของผู้จัดเพื่อดูคะแนน</p>
+        </div>
+        <div id="results" class="grid"></div>
+    </main>
+    <script>
+        const signIn = document.getElementById('sign-in');
+        const refresh = document.getElementById('refresh');
+        const statusMessage = document.getElementById('status');
+        const results = document.getElementById('results');
+        const format = new Intl.NumberFormat('th-TH');
+        let credential;
+        let request = 0;
+
+        function renderCategories(categories) {
+            const cards = categories.map(category => {
+                const card = document.createElement('article');
+                const title = document.createElement('h2');
+                const total = document.createElement('p');
+                const table = document.createElement('table');
+                title.textContent = category.title;
+                total.textContent = `รวม ${format.format(category.nominees.reduce((sum, nominee) => sum + nominee.votes, 0))} คะแนน`;
+                table.setAttribute('aria-label', category.title);
+                table.innerHTML = '<thead><tr><th scope="col">ผู้เข้าชิง</th><th scope="col">คะแนน</th></tr></thead>';
+                const body = table.createTBody();
+                for (const nominee of category.nominees) {
+                    const row = body.insertRow();
+                    row.insertCell().textContent = nominee.name;
+                    row.insertCell().textContent = format.format(nominee.votes);
+                }
+                card.append(title, total, table);
+                return card;
+            });
+            results.replaceChildren(...cards);
+        }
+
+        async function loadResults() {
+            const current = ++request;
+            refresh.disabled = true;
+            statusMessage.textContent = 'กำลังโหลดคะแนนรวม…';
+            try {
+                const response = await fetch('/api/votes?view=results', {
+                    headers: { Authorization: `Bearer ${credential}` }
+                });
+                if (current !== request) return;
+                if (response.status === 401 || response.status === 403) {
+                    credential = undefined;
+                    results.replaceChildren();
+                    refresh.hidden = true;
+                    signIn.hidden = false;
+                    statusMessage.textContent = response.status === 401
+                        ? 'กรุณาเข้าสู่ระบบด้วย Google อีกครั้ง'
+                        : 'บัญชีนี้ไม่มีสิทธิ์ดูคะแนน กรุณาเลือกบัญชี Google ของผู้จัด';
+                    return;
+                }
+                if (!response.ok) throw new Error('Results could not be loaded');
+                const { categories } = await response.json();
+                if (current !== request) return;
+                renderCategories(categories);
+                refresh.hidden = false;
+                signIn.hidden = true;
+                statusMessage.textContent = `อัปเดตล่าสุด ${new Date().toLocaleTimeString('th-TH')}`;
+            } catch {
+                if (current === request) {
+                    refresh.hidden = false;
+                    statusMessage.textContent = 'โหลดคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง';
+                }
+            } finally {
+                if (current === request) refresh.disabled = false;
+            }
+        }
+
+        refresh.addEventListener('click', loadResults);
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!window.google?.accounts?.id) {
+                statusMessage.textContent = 'โหลด Google Sign-In ไม่สำเร็จ กรุณาโหลดหน้านี้ใหม่';
+                return;
+            }
+            google.accounts.id.initialize({
+                client_id: GOOGLE_CLIENT_ID,
+                callback: response => {
+                    credential = response.credential;
+                    loadResults();
+                }
+            });
+            google.accounts.id.renderButton(signIn, { theme: 'filled_black', size: 'large', locale: 'th' });
+        });
+    </script>
+</body>
+</html>
