@@ -44,7 +44,9 @@ const CATEGORIES = [
             { name: "ดวงดารานำทางสุดขอบฟ้า", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_31.png" },
             { name: "หมู่ดาวแห่งคืนวาน", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_36.png" },
             { name: "กมลนิมิตมายาลักษณ์", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_46.png" },
-            { name: "ช่อดอกไม้แด่วันพรุ่งนี้", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_47.png" }
+            { name: "ช่อดอกไม้แด่วันพรุ่งนี้", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_47.png" },
+            { name: "ณ จุดที่แสงตะวันสาดส่อง", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_32.png" },
+            { name: "ใต้ม่านราตรีที่หลอมละลาย", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_38.png" }
         ]
     },
     {
@@ -106,7 +108,9 @@ const CATEGORIES = [
             { name: "Sigillum", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34025_0_UI.png" },
             { name: "Denia", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34028_UI.png" },
             { name: "Aleph-1's Creation", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34027_UI.png" },
-            { name: "Suhsin the Inevitable", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34033_1_UI.png" }
+            { name: "Suhsin the Inevitable", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34033_1_UI.png" },
+            { name: "Calamity Effigy", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34032_UI.png" },
+            { name: "Thousand-Puppet Pavilion", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34031_UI.png" }
         ]
     },
     {
@@ -168,7 +172,9 @@ const CATEGORIES = [
             { name: "Let the Skies Boil", youtubeId: "1uBjA12ICOI" },
             { name: "Tomorrow, the Stars Halt", youtubeId: "g-HEYxeBroc" },
             { name: "Tainted Notes, Fractured Verses", youtubeId: "xLbktfUn-o4" },
-            { name: "Sum of Ten Thousand Voices", youtubeId: "jbO92F5brJY" }
+            { name: "All Frequencies Detonated!", youtubeId: "k7fXPJatDSo" },
+            { name: "To Bright Warm Gold", youtubeId: "pNS2StZLv8U" },
+            { name: "Sword of Mortals", youtubeId: "xitX411-yX4" }
         ]
     },
     {
@@ -214,7 +220,7 @@ const CATEGORIES = [
             { name: "Matasaburo Meme", media: "https://i.ytimg.com/vi/oYg_JzoHKpQ/frame0.jpg" },
             { name: "Potential Girl", media: "https://media.tenor.com/bn_WY8d8eDsAAAAe/chisa-wuwa-potential.png" },
             { name: "อมมั้ย", media: "https://scontent.fphs1-1.fna.fbcdn.net/v/t39.30808-6/641524387_122122715073005603_2392636816828414242_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFB38Cr0xsWDFRWTwqhV3S1HOHwGqqQkEsc4fAaqpCQS9v3IENwydwh8yJ7fGIdKxEDy3AmFqgvRlUb-4xvOlyK&_nc_ohc=sX1sYVlmd-4Q7kNvwGri-Gm&_nc_oc=Adp7vU7t6eAAXhA5uo9HsHfzkcb5O_W1pDWDMjwEhN4K7VyIbICa3q3GedJrAJUAcIk&_nc_zt=23&_nc_ht=scontent.fphs1-1.fna&_nc_gid=cgcN6Unh0FfxKQPgC2_C_g&_nc_ss=7b3a8&oh=00_AQV-4BCwM8MpKgnR52UBN9BJf7KH4HWpoP2klAK3D1XQcA&oe=6B202792" },
-            { name: "Nivora… เอ่อ นั่นแหละ", media: "https://i.redd.it/nxdmu8c4ndmg1.png" }
+            { name: "Nivora… ท่าแปลกๆ", media: "https://i.redd.it/nxdmu8c4ndmg1.png" }
         ]
     }
 ];
