@@ -3,6 +3,8 @@ const { CATEGORIES, GOOGLE_CLIENT_ID } = require('../ballot-config');
 
 const google = new OAuth2Client();
 const redisPrefix = process.env.VERCEL_ENV === 'production' ? 'bow2026' : 'bow2026:test';
+const organizers = new Set((process.env.VOTE_RESULTS_ADMINS || '').toLowerCase().split(',')
+    .map(email => email.trim()).filter(Boolean));
 
 // Return the first vote on retries and concurrent submissions from the same account.
 const saveVote = `
@@ -50,6 +52,25 @@ module.exports = async function votes(req, res) {
 
     const ballotKey = `${redisPrefix}:ballot:${user.sub}`;
     try {
+        if (req.method === 'GET' && req.query?.view === 'results') {
+            if (user.email_verified !== true || !organizers.has(user.email?.toLowerCase())) {
+                return res.status(403).json({ error: 'organizer_required' });
+            }
+            const entries = await redis(['HGETALL', `${redisPrefix}:results`]);
+            const counts = new Map();
+            for (let i = 0; i < entries.length; i += 2) {
+                counts.set(entries[i], Number(entries[i + 1]));
+            }
+            const categories = CATEGORIES.map(category => ({
+                title: category.title,
+                nominees: category.nominees.map(({ name }) => ({
+                    name,
+                    votes: counts.get(`${category.id} | ${name}`) ?? 0
+                })).sort((a, b) => b.votes - a.votes)
+            }));
+            return res.status(200).json({ categories });
+        }
+
         if (req.method === 'GET') {
             const entries = await redis(['HGETALL', ballotKey]);
             const votes = {};
