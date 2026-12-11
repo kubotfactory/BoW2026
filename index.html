@@ -23,9 +23,32 @@
             probe.src = './icon/icon.ico';
         })();
     </script>
-        <!-- Google Identity Services (Sign in with Google) -->
+    <!-- Google Identity Services (Sign in with Google) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
     <title>Best of Wuthering Waves 2026 by Ku-Bot Factory</title>
+
+    <!-- Open Graph / Facebook / Discord Embed (แก้ https://your-domain.com/ เป็นโดเมนจริงของคุณ) -->
+    <meta name="description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://best-of-wuwa-2026.vercel.app/">
+    <meta property="og:site_name" content="Ku-Bot Factory">
+    <meta property="og:title" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta property="og:description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <meta property="og:image" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
+    <meta property="og:image:secure_url" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta property="og:locale" content="th_TH">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://best-of-wuwa-2026.vercel.app/">
+    <meta name="twitter:title" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta name="twitter:description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <meta name="twitter:image" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
+    <meta name="theme-color" content="#F5C542">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans Thai -->
@@ -140,11 +163,10 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-tethys-gold/30 selection:text-tethys-goldBright">
-
+    <!-- ส่วน body และ script คงเดิมตามไฟล์ต้นฉบับ -->
     <!-- TOP HEADER BAR (YELLOW BG, BLACK TEXT, img/icon.png) -->
     <header class="sticky top-0 z-30 bg-[#F5C542] text-black border-b border-black/20 shadow-md">
         <div class="max-w-[1560px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-            <!-- Left: Logo & Title -->
             <button type="button" onclick="showLandingView()" class="flex items-center gap-2.5 min-w-0 text-left group focus:outline-none cursor-pointer">
                 <div class="w-8 h-8 shrink-0 bg-black/10 border border-black/20 flex items-center justify-center p-1 transition-all">
                     <img src="./img/icon.png" alt="Event Logo" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full object-contain">
@@ -159,9 +181,7 @@
                 </div>
             </button>
 
-            <!-- Right: Google User Status, Progress & Summary -->
             <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                <!-- Signed-in User Chip -->
                 <div id="header-user-chip" class="hidden items-center gap-2 pl-1.5 pr-2.5 py-1 bg-black/15 border border-black/25 text-xs text-black max-w-[180px] sm:max-w-[240px]">
                     <img id="header-user-avatar" src="" alt="User" referrerpolicy="no-referrer" class="w-5 h-5 rounded-full object-cover border border-black/30 shrink-0">
                     <span id="header-user-name" class="font-bold truncate text-[11px] sm:text-xs">Account</span>
@@ -170,7 +190,6 @@
                     </button>
                 </div>
 
-                <!-- Header Sign-in trigger when logged out -->
                 <button id="header-signin-btn" type="button" onclick="openAuthGateModal()" class="px-2.5 py-1 bg-black/10 hover:bg-black/20 border border-black/25 text-[11px] sm:text-xs font-bold text-black transition-all flex items-center gap-1.5 cursor-pointer">
                     <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
                     <span class="hidden md:inline">ยืนยันตัวตน Google</span>
@@ -189,38 +208,25 @@
             </div>
         </div>
 
-        <!-- Progress Bar -->
         <div class="w-full h-[3px] bg-black/20">
             <div id="global-progress-bar" class="h-full bg-black transition-all duration-500" style="width: 0%"></div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT STAGE -->
     <main class="flex-1 w-full flex flex-col">
-
-        <!-- ========================================================= -->
-        <!-- 1. LANDING PAGE (img/header.png BANNER + 14 SQUARE TILES) -->
-        <!-- ========================================================= -->
         <section id="landing-section" class="flex-1 flex flex-col items-center justify-center animate-fade-in">
             <div class="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden py-8 sm:py-12 px-4 sm:px-6">
                 <div class="relative z-10 max-w-[1280px] w-full mx-auto flex flex-col items-center justify-center text-center">
-
-                    <!-- [BANNER] img/header.png replacing Icon + Title -->
                     <div class="w-full max-w-4xl mx-auto mb-4 flex items-center justify-center">
                         <img src="./img/header.png" alt="Best of Wuthering Waves 2026 by Ku-Bot Factory" referrerpolicy="strict-origin-when-cross-origin" class="w-full max-h-[260px] sm:max-h-[320px] object-contain mx-auto select-none">
                     </div>
 
-                    <!-- Short Event Description -->
                     <p class="mt-1 text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl leading-relaxed text-center">
                         งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา กดปุ่มด้านล่างเพื่อเข้าสู่หน้าโหวตทีละสาขา
                     </p>
 
-                    <!-- 14 Square Sharp-Corner Category Tiles (Non-clickable) -->
-                    <div id="landing-categories-grid" class="mt-7 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                        <!-- 14 Square Tiles injected via JS -->
-                    </div>
+                    <div id="landing-categories-grid" class="mt-7 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"></div>
 
-                    <!-- Anti-Spam Google Verification Status Bar -->
                     <div id="landing-auth-status-box" class="mt-7 w-full max-w-xl mx-auto px-4 py-3 bg-tethys-surface/95 backdrop-blur-md border border-tethys-gold/35 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
                         <div class="flex items-center gap-3 min-w-0">
                             <div id="landing-auth-icon-wrap" class="w-9 h-9 shrink-0 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center">
@@ -241,7 +247,6 @@
                         </button>
                     </div>
 
-                    <!-- Start / Continue Voting CTA Button -->
                     <div class="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
                         <button id="btn-landing-google-signin" type="button" onclick="openAuthGateModal()"
                             class="px-8 py-3.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-[#1F1F1F] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-black/40 transition-all flex items-center justify-center gap-3 cursor-pointer">
@@ -270,12 +275,7 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- 2. VOTING STAGE                                           -->
-        <!-- ========================================================= -->
         <section id="voting-section" class="hidden flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-col justify-between animate-fade-in">
-
-            <!-- Clean Centered Category Header -->
             <div class="flex flex-col items-center text-center mb-6 sm:mb-8">
                 <div class="flex items-center gap-2 mb-2.5">
                     <span id="category-step-badge" class="px-2.5 py-0.5 bg-tethys-gold text-[#080B10] text-[11px] font-extrabold tracking-wider uppercase">
@@ -294,14 +294,10 @@
                 </p>
             </div>
 
-            <!-- Nominees Grid -->
             <div class="w-full my-auto">
-                <div id="nominees-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5">
-                    <!-- Cards injected via JS -->
-                </div>
+                <div id="nominees-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5"></div>
             </div>
 
-            <!-- Bottom Navigation & Confirm Vote Controls -->
             <div class="mt-8 sm:mt-10 pt-5 border-t border-tethys-border flex flex-col sm:flex-row items-center justify-between gap-4">
                 <button id="btn-prev" type="button" onclick="navigateCategory(-1)"
                     class="w-full sm:w-auto px-5 py-3 bg-tethys-surface/95 hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-xs sm:text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
@@ -323,9 +319,6 @@
             </div>
         </section>
 
-        <!-- ========================================================= -->
-        <!-- 3. FINAL BALLOT SUMMARY VIEW                              -->
-        <!-- ========================================================= -->
         <section id="summary-section" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-8 flex-col justify-center animate-slide-up">
             <div class="bg-tethys-surface/95 backdrop-blur-md p-6 sm:p-8 border border-tethys-border shadow-2xl relative overflow-hidden">
                 <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-tethys-gold to-transparent"></div>
@@ -343,7 +336,6 @@
                             Best of Wuthering Waves 2026 by Ku-Bot Factory
                         </p>
                     </div>
-
                 </div>
 
                 <div id="summary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 my-6"></div>
@@ -363,12 +355,8 @@
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- ========================================================= -->
-    <!-- FLOATING FULL-IMAGE HOVER PREVIEW OVERLAY (UN-CROPPED)    -->
-    <!-- ========================================================= -->
     <div id="hover-full-preview" class="fixed z-50 pointer-events-none hidden transition-opacity duration-150 opacity-0">
         <div class="bg-[#0B0F17]/95 backdrop-blur-xl border border-tethys-gold p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.9)] max-w-[340px] sm:max-w-[440px]">
             <div class="relative overflow-hidden bg-black/80 flex items-center justify-center">
@@ -381,16 +369,12 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ========================================================= -->
-    <!-- GOOGLE SIGN-IN ANTI-SPAM GATE MODAL                       -->
-    <!-- ========================================================= -->
+    <!-- โมดอลและสคริปต์ทั้งหมดคงเดิมตามต้นฉบับ -->
     <div id="google-auth-modal" onclick="if(event.target===this) closeAuthGateModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
         <div class="bg-tethys-surface border border-tethys-gold/45 max-w-md w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
             <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
-
             <div class="p-6 sm:p-7">
                 <div class="flex items-start justify-between gap-3 mb-4">
                     <div class="flex items-center gap-3">
@@ -406,35 +390,25 @@
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-
                 <div class="p-4 bg-tethys-bg/90 border border-tethys-border text-xs text-slate-200 leading-relaxed space-y-2">
-                    <p class="font-semibold text-tethys-gold">
-                        เงื่อนไขการลงคะแนนโหวต (1 บัญชี Google = 1 สิทธิ์โหวต)
-                    </p>
+                    <p class="font-semibold text-tethys-gold">เงื่อนไขการลงคะแนนโหวต (1 บัญชี Google = 1 สิทธิ์โหวต)</p>
                     <ul class="list-disc pl-4 space-y-1 text-tethys-muted">
                         <li>ระบบจะผูกผลการโหวตทั้งหมด 14 สาขาเข้ากับรหัสบัญชี Google ของคุณโดยตรง</li>
                         <li>หากบัญชีนี้เคยยืนยันผลโหวตไปแล้ว ระบบจะโหลดสถานะเดิมและไม่อนุญาตให้โหวตซ้ำ</li>
                         <li>เราใช้รหัสบัญชี Google เพื่อผูกผลโหวต และแสดงชื่อ รูปโปรไฟล์ และอีเมลในหน้าเว็บของคุณ</li>
                     </ul>
                 </div>
-
-                <!-- Real Google Identity Services Button Container -->
                 <div class="mt-5 flex flex-col items-center justify-center">
                     <div id="gis-button-container" class="w-full flex items-center justify-center min-h-[44px]"></div>
                     <p id="gis-load-message" class="hidden text-center text-xs text-tethys-muted">กำลังโหลด Google Sign-In…</p>
-
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- PRE-VOTE WARNING MODAL                                    -->
-    <!-- ========================================================= -->
     <div id="prevote-warning-modal" onclick="if(event.target===this) closePreVoteWarningModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
         <div class="bg-tethys-surface border border-tethys-gold/45 max-w-lg w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
             <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
-
             <div class="p-6 sm:p-7">
                 <div class="flex items-start justify-between gap-3 mb-4">
                     <div class="flex items-center gap-3">
@@ -450,78 +424,44 @@
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
-
                 <div class="p-4 bg-tethys-bg/90 border border-tethys-gold/25 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
-                    <p class="font-semibold text-tethys-gold">
-                        หลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้
-                    </p>
-                    <p class="text-tethys-muted text-xs leading-relaxed">
-                        เมื่อคุณกดยืนยันผลโหวตในแต่ละหมวดหมู่ ระบบจะล็อกคำตอบของสาขานั้นทันที กรุณาตรวจสอบผู้เข้าชิงให้แน่ใจก่อนกดปุ่มยืนยันโหวต
-                    </p>
+                    <p class="font-semibold text-tethys-gold">หลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้</p>
+                    <p class="text-tethys-muted text-xs leading-relaxed">เมื่อคุณกดยืนยันผลโหวตในแต่ละหมวดหมู่ ระบบจะล็อกคำตอบของสาขานั้นทันที กรุณาตรวจสอบผู้เข้าชิงให้แน่ใจก่อนกดปุ่มยืนยันโหวต</p>
                 </div>
-
                 <label class="mt-5 flex items-start gap-3 p-3.5 bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 cursor-pointer select-none transition-colors">
-                    <input id="chk-acknowledge-warning" type="checkbox" onchange="toggleStartConfirmBtn()"
-                        class="mt-0.5 w-4 h-4 accent-[#F5C542] cursor-pointer">
-                    <span class="text-xs sm:text-sm text-white leading-snug">
-                        ฉันรับทราบว่าหลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้
-                    </span>
+                    <input id="chk-acknowledge-warning" type="checkbox" onchange="toggleStartConfirmBtn()" class="mt-0.5 w-4 h-4 accent-[#F5C542] cursor-pointer">
+                    <span class="text-xs sm:text-sm text-white leading-snug">ฉันรับทราบว่าหลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้</span>
                 </label>
-
                 <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
-                    <button type="button" onclick="closePreVoteWarningModal()"
-                        class="w-full sm:w-auto px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-xs sm:text-sm font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">
-                        ยกเลิก
-                    </button>
-                    <button id="btn-accept-warning" type="button" onclick="acceptWarningAndStart()" disabled
-                        class="w-full sm:w-auto px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/20 transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer">
-                        รับทราบและเริ่มโหวต
-                    </button>
+                    <button type="button" onclick="closePreVoteWarningModal()" class="w-full sm:w-auto px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-xs sm:text-sm font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">ยกเลิก</button>
+                    <button id="btn-accept-warning" type="button" onclick="acceptWarningAndStart()" disabled class="w-full sm:w-auto px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/20 transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer">รับทราบและเริ่มโหวต</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- YOUTUBE AUDIO / VIDEO PREVIEW & VOTE MODAL                -->
-    <!-- ========================================================= -->
     <div id="youtube-preview-modal" onclick="if(event.target===this) closeYouTubeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
         <div class="bg-tethys-surface border border-tethys-gold/45 max-w-3xl w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
             <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
-
             <div class="px-5 py-4 border-b border-tethys-border flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <div id="yt-modal-category" class="category-font text-xs font-bold uppercase tracking-[0.16em] text-tethys-gold">
-                        CATEGORY NAME
-                    </div>
-                    <h3 id="yt-modal-title" class="text-sm sm:text-lg font-bold text-white truncate mt-0.5">
-                        Nominee Title
-                    </h3>
+                    <div id="yt-modal-category" class="category-font text-xs font-bold uppercase tracking-[0.16em] text-tethys-gold">CATEGORY NAME</div>
+                    <h3 id="yt-modal-title" class="text-sm sm:text-lg font-bold text-white truncate mt-0.5">Nominee Title</h3>
                 </div>
                 <button type="button" onclick="closeYouTubeModal()" class="w-9 h-9 shrink-0 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-tethys-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-
-            <div id="yt-modal-player-wrapper" class="w-full aspect-video bg-black relative">
-                <!-- Iframe injected dynamically when modal opens -->
-            </div>
-
+            <div id="yt-modal-player-wrapper" class="w-full aspect-video bg-black relative"></div>
             <div class="px-5 py-4 bg-tethys-surfaceElevated border-t border-tethys-border flex flex-col sm:flex-row items-center justify-between gap-3">
-                <a id="yt-modal-external-link" href="#" target="_blank" rel="noopener noreferrer"
-                    class="w-full sm:w-auto px-4 py-2.5 bg-tethys-bg hover:bg-black border border-tethys-border hover:border-rose-500/50 text-xs font-semibold text-tethys-muted hover:text-rose-400 transition-colors flex items-center justify-center gap-2">
+                <a id="yt-modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-4 py-2.5 bg-tethys-bg hover:bg-black border border-tethys-border hover:border-rose-500/50 text-xs font-semibold text-tethys-muted hover:text-rose-400 transition-colors flex items-center justify-center gap-2">
                     <i data-lucide="youtube" class="w-4 h-4 text-rose-500"></i>
                     <span>เปิดดูบน YouTube</span>
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
-
                 <div class="w-full sm:w-auto flex items-center gap-2.5">
-                    <button type="button" onclick="closeYouTubeModal()"
-                        class="flex-1 sm:flex-none px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surface border border-tethys-border text-xs font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">
-                        ปิดหน้าต่าง
-                    </button>
-                    <button type="button" id="yt-modal-vote-btn" onclick="selectFromYouTubeModal()"
-                        class="flex-1 sm:flex-none px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <button type="button" onclick="closeYouTubeModal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surface border border-tethys-border text-xs font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">ปิดหน้าต่าง</button>
+                    <button type="button" id="yt-modal-vote-btn" onclick="selectFromYouTubeModal()" class="flex-1 sm:flex-none px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
                         <i data-lucide="check-circle-2" class="w-4 h-4"></i>
                         <span id="yt-modal-vote-btn-text">เลือกโหวตรายการนี้</span>
                     </button>
@@ -530,7 +470,6 @@
         </div>
     </div>
 
-    <!-- Minimal Footer -->
     <footer class="border-t border-tethys-border/70 bg-black/50 py-4">
         <div class="max-w-[1560px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-tethys-muted">
             <p>© 2026 <span class="text-tethys-gold font-semibold">Best of Wuthering Waves</span> by Ku-Bot Factory</p>
@@ -879,9 +818,6 @@
             showToast(`เลือก "${nomineeName}" เรียบร้อยแล้ว กดปุ่มยืนยันด้านล่างเพื่อล็อกโหวต`, 'info');
         }
 
-        // =========================================================================
-        // 3. VIEW NAVIGATION & LANDING 14 SQUARE SHARP TILES
-        // =========================================================================
         async function initApp() {
             initGoogleIdentityServices();
             window.addEventListener('load', initGoogleIdentityServices);
@@ -1024,9 +960,6 @@
             renderCurrentCategory();
         }
 
-        // =========================================================================
-        // 4. RENDERING VOTING STAGE
-        // =========================================================================
         function updateProgressUI() {
             const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
             const total = CATEGORIES.length;
@@ -1224,9 +1157,6 @@
             return demoState.currentCategoryIndex;
         }
 
-        // =========================================================================
-        // 5. FULL-IMAGE HOVER PREVIEW LOGIC
-        // =========================================================================
         function showHoverPreview(imgSrc, title, event) {
             const box = document.getElementById('hover-full-preview');
             const img = document.getElementById('hover-preview-img');
@@ -1276,9 +1206,6 @@
             box.classList.add('hidden');
         }
 
-        // =========================================================================
-        // 6. SELECTION & LOCKING LOGIC
-        // =========================================================================
         function selectNominee(categoryId, nomineeName) {
             if (!requireGoogleAuth()) return;
             if (demoState.votes[categoryId]?.locked) return;
@@ -1398,9 +1325,6 @@
             }
         }
 
-        // =========================================================================
-        // 7. SUMMARY VIEW & RESET
-        // =========================================================================
         function toggleSummaryView() {
             const summarySec = document.getElementById('summary-section');
             if (summarySec.classList.contains('hidden')) {
@@ -1503,9 +1427,6 @@
             document.body.removeChild(textArea);
         }
 
-        // =========================================================================
-        // 8. TOAST NOTIFICATION
-        // =========================================================================
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
