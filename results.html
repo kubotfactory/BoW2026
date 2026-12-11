@@ -26,6 +26,30 @@
         th, td { padding: .48rem 0; border-top: 1px solid #26303e; text-align: left; }
         th:last-child, td:last-child { padding-left: .8rem; text-align: right; font-variant-numeric: tabular-nums; }
 
+        .reset-button { background: #381d26; color: #ffd2da; }
+        #reset-dialog {
+            box-sizing: border-box;
+            width: min(calc(100% - 2rem), 28rem);
+            padding: 1.5rem;
+            border: 1px solid #65424a;
+            border-radius: .75rem;
+            background: #10151e;
+            color: #f8fafc;
+        }
+        #reset-dialog::backdrop { background: #080b10df; }
+        #reset-dialog label { display: block; margin-block: 1rem; }
+        #reset-dialog input {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: .45rem;
+            padding: .65rem;
+            border: 1px solid #586578;
+            border-radius: .35rem;
+            font: inherit;
+        }
+        #reset-dialog .actions { margin-top: 1rem; }
+        #cancel-reset { background: #27303e; color: #f8fafc; }
+
         .login-heading { display: none; }
         body:has(#sign-in:not([hidden])) {
             min-height: 100svh;
@@ -89,16 +113,39 @@
             <p id="status" class="status" role="status">ใช้บัญชี Google ของผู้จัดเพื่อดูคะแนนรวม</p>
             <div id="sign-in"></div>
             <button id="refresh" type="button" hidden>อัปเดตคะแนน</button>
+            <button id="reset-votes" class="reset-button" type="button" hidden>รีเซ็ตผลโหวต</button>
         </div>
         <div id="results" class="grid"></div>
     </main>
+    <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+        <form id="reset-form">
+            <h2 id="reset-title">รีเซ็ตผลโหวตทั้ง 14 สาขา</h2>
+            <p id="reset-description">คะแนนรอบใหม่จะเริ่มที่ 0 และทุกบัญชีจะโหวตใหม่ได้หลังรีเฟรชหน้าโหวต</p>
+            <label>พิมพ์ RESET เพื่อยืนยัน
+                <input id="reset-confirmation" type="text" required pattern="RESET" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+            </label>
+            <p id="reset-status" class="status" role="status"></p>
+            <div class="actions">
+                <button id="cancel-reset" type="button">ยกเลิก</button>
+                <button id="confirm-reset" class="reset-button" type="submit">ยืนยันการรีเซ็ต</button>
+            </div>
+        </form>
+    </dialog>
     <script>
         const signIn = document.getElementById('sign-in');
         const refresh = document.getElementById('refresh');
         const statusMessage = document.getElementById('status');
         const results = document.getElementById('results');
+        const resetButton = document.getElementById('reset-votes');
+        const resetDialog = document.getElementById('reset-dialog');
+        const resetForm = document.getElementById('reset-form');
+        const resetConfirmation = document.getElementById('reset-confirmation');
+        const resetStatus = document.getElementById('reset-status');
+        const cancelReset = document.getElementById('cancel-reset');
+        const confirmReset = document.getElementById('confirm-reset');
         const format = new Intl.NumberFormat('th-TH');
         let credential;
+        let activeRound;
         let request = 0;
 
         function renderCategories(categories) {
@@ -123,9 +170,10 @@
             results.replaceChildren(...cards);
         }
 
-        async function loadResults() {
+        async function loadResults(message) {
             const current = ++request;
             refresh.disabled = true;
+            resetButton.disabled = true;
             statusMessage.textContent = 'กำลังโหลดคะแนนรวม…';
             try {
                 const response = await fetch('/api/votes?view=results', {
@@ -136,6 +184,7 @@
                     credential = undefined;
                     results.replaceChildren();
                     refresh.hidden = true;
+                    resetButton.hidden = true;
                     signIn.hidden = false;
                     statusMessage.textContent = response.status === 401
                         ? 'กรุณาเข้าสู่ระบบด้วย Google อีกครั้ง'
@@ -143,23 +192,71 @@
                     return;
                 }
                 if (!response.ok) throw new Error('Results could not be loaded');
-                const { categories } = await response.json();
+                const { categories, round } = await response.json();
                 if (current !== request) return;
+                activeRound = round;
                 renderCategories(categories);
                 refresh.hidden = false;
+                resetButton.hidden = false;
                 signIn.hidden = true;
-                statusMessage.textContent = `อัปเดตล่าสุด ${new Date().toLocaleTimeString('th-TH')}`;
+                statusMessage.textContent = message || `อัปเดตล่าสุด ${new Date().toLocaleTimeString('th-TH')}`;
             } catch {
                 if (current === request) {
                     refresh.hidden = false;
                     statusMessage.textContent = 'โหลดคะแนนไม่สำเร็จ กรุณาลองอีกครั้ง';
                 }
             } finally {
-                if (current === request) refresh.disabled = false;
+                if (current === request) {
+                    refresh.disabled = false;
+                    resetButton.disabled = false;
+                }
             }
         }
 
-        refresh.addEventListener('click', loadResults);
+        refresh.addEventListener('click', () => loadResults());
+        resetButton.addEventListener('click', () => {
+            resetForm.reset();
+            resetStatus.textContent = '';
+            resetDialog.showModal();
+        });
+        cancelReset.addEventListener('click', () => resetDialog.close());
+        resetDialog.addEventListener('cancel', event => {
+            if (confirmReset.disabled) event.preventDefault();
+        });
+        resetForm.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (confirmReset.disabled || resetConfirmation.value !== 'RESET') return;
+            confirmReset.disabled = true;
+            cancelReset.disabled = true;
+            resetConfirmation.disabled = true;
+            resetStatus.textContent = 'กำลังรีเซ็ตผลโหวต…';
+            try {
+                const response = await fetch('/api/votes?view=results', {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${credential}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ confirmation: resetConfirmation.value, round: activeRound })
+                });
+                if (response.status === 401 || response.status === 403) {
+                    resetDialog.close();
+                    await loadResults();
+                    return;
+                }
+                if (response.status === 409) {
+                    resetDialog.close();
+                    await loadResults('รอบโหวตถูกรีเซ็ตไปแล้ว กำลังแสดงคะแนนรอบปัจจุบัน');
+                    return;
+                }
+                if (!response.ok) throw new Error('Votes could not be reset');
+                resetDialog.close();
+                await loadResults('รีเซ็ตผลโหวตแล้ว เปิดให้ทุกบัญชีโหวตใหม่ได้');
+            } catch {
+                resetStatus.textContent = 'รีเซ็ตไม่สำเร็จ กรุณาลองอีกครั้ง';
+            } finally {
+                confirmReset.disabled = false;
+                cancelReset.disabled = false;
+                resetConfirmation.disabled = false;
+            }
+        });
         window.addEventListener('DOMContentLoaded', () => {
             if (!window.google?.accounts?.id) {
                 statusMessage.textContent = 'โหลด Google Sign-In ไม่สำเร็จ กรุณาโหลดหน้านี้ใหม่';
