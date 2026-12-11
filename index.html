@@ -25,10 +25,6 @@
     </script>
         <!-- Google Identity Services (Sign in with Google) -->
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <!-- Firebase Modular / Compat SDK for optional real-time anti-fraud Firestore persistence -->
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
     <title>Best of Wuthering Waves 2026 by Ku-Bot Factory</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -348,13 +344,6 @@
                         </p>
                     </div>
 
-                    <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="resetDemoVotes()"
-                            class="px-4 py-2.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-xs font-semibold text-rose-300 transition-colors flex items-center gap-1.5 cursor-pointer">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>รีเซ็ตการโหวต (เทสซ้ำ)</span>
-                        </button>
-                    </div>
                 </div>
 
                 <div id="summary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 my-6"></div>
@@ -425,40 +414,15 @@
                     <ul class="list-disc pl-4 space-y-1 text-tethys-muted">
                         <li>ระบบจะผูกผลการโหวตทั้งหมด 14 สาขาเข้ากับรหัสบัญชี Google ของคุณโดยตรง</li>
                         <li>หากบัญชีนี้เคยยืนยันผลโหวตไปแล้ว ระบบจะโหลดสถานะเดิมและไม่อนุญาตให้โหวตซ้ำ</li>
-                        <li>เราใช้เฉพาะชื่อ รูปโปรไฟล์ และอีเมลเพื่อตรวจสอบสิทธิ์เท่านั้น</li>
+                        <li>เราใช้รหัสบัญชี Google เพื่อผูกผลโหวต และแสดงชื่อ รูปโปรไฟล์ และอีเมลในหน้าเว็บของคุณ</li>
                     </ul>
                 </div>
 
                 <!-- Real Google Identity Services Button Container -->
                 <div class="mt-5 flex flex-col items-center justify-center">
                     <div id="gis-button-container" class="w-full flex items-center justify-center min-h-[44px]"></div>
+                    <p id="gis-load-message" class="hidden text-center text-xs text-tethys-muted">กำลังโหลด Google Sign-In…</p>
 
-                    <!-- Fallback / Demo Account Selector when GOOGLE_CLIENT_ID is not yet configured -->
-                    <div id="gis-unconfigured-panel" class="hidden w-full mt-2 space-y-3">
-                        <div class="p-3 bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
-                            <strong>โหมดทดสอบ (ยังไม่ได้ใส่ Google Client ID จริง):</strong><br>
-                            หากต้องการใช้ปุ่ม Google OAuth จริงบนโดเมนของคุณ ให้ใส่ค่า <code class="text-tethys-gold">GOOGLE_CLIENT_ID</code> ในโค้ดด้านล่าง หรือเลือกจำลองบัญชี Google ด้านล่างเพื่อทดสอบระบบล็อกโหวต 1 บัญชีต่อ 1 สิทธิ์
-                        </div>
-
-                        <div class="space-y-2">
-                            <button type="button" onclick="signInWithDemoGoogleAccount('rover.01@gmail.com', 'Rover (Wuthering Player)')"
-                                class="w-full px-4 py-2.5 bg-white hover:bg-slate-100 text-[#1F1F1F] font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 transition-colors cursor-pointer">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                                </svg>
-                                <span>เข้าสู่ระบบจำลอง: rover.01@gmail.com</span>
-                            </button>
-
-                            <button type="button" onclick="signInWithDemoGoogleAccount('kubot.fan2026@gmail.com', 'Ku-Bot Supporter')"
-                                class="w-full px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-slate-200 font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer">
-                                <i data-lucide="user-check" class="w-4 h-4 text-tethys-gold"></i>
-                                <span>สลับทดสอบอีกบัญชี: kubot.fan2026@gmail.com</span>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -574,305 +538,34 @@
         </div>
     </footer>
 
+    <script src="./ballot-config.js"></script>
     <script>
-        // =========================================================================
-        // 1. COMPLETE AWARDS DATA (14 CATEGORIES)
-        // =========================================================================
-        const CATEGORIES = [
-            {
-                id: "best-resonator-gameplay",
-                title: "Best Resonator Gameplay",
-                tileTopic: "Resonator Gameplay",
-                thaiTitle: "เกมเพลย์ตัวละครยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "Aemeath", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Aimisi_UI.png" },
-                    { name: "Sigrika", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_xigelika_UI.png" },
-                    { name: "Hiyuki", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_FeiXue_UI.png" },
-                    { name: "Yangyang Xuanling", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_XuanLing_UI.png" },
-                    { name: "Jingran", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_jingran_UI.png" },
-                    { name: "Hsin", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_Xin_UI.png" },
-                    { name: "Suoming", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconRolePile/T_IconRole_Pile_SuoMing_UI.png" }
-                ]
-            },
-            {
-                id: "best-resonator-design",
-                title: "Best Resonator Design",
-                tileTopic: "Resonator Design",
-                thaiTitle: "การออกแบบตัวละครยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "Lynae", media: "https://static.wikia.nocookie.net/wutheringwaves/images/7/72/Lynae_Full_Sprite.png/revision/latest?cb=20260101051310" },
-                    { name: "Mornye", media: "https://static.wikia.nocookie.net/wutheringwaves/images/d/db/Mornye_Full_Sprite.png/revision/latest?cb=20260101051234" },
-                    { name: "Aemeath", media: "https://static.wikia.nocookie.net/wutheringwaves/images/6/60/Aemeath_Full_Sprite.png/revision/latest?cb=20260204133237" },
-                    { name: "Hiyuki", media: "https://static.wikia.nocookie.net/wutheringwaves/images/7/72/Hiyuki_Full_Sprite.png/revision/latest?cb=20260430155021" },
-                    { name: "Denia", media: "https://static.wikia.nocookie.net/wutheringwaves/images/b/b8/Denia_Full_Sprite.png/revision/latest?cb=20260521062738" },
-                    { name: "Suisui", media: "https://static.wikia.nocookie.net/wutheringwaves/images/8/84/Suisui_Full_Sprite.png/revision/latest?cb=20260711114717" },
-                    { name: "Hsin", media: "https://static.wikia.nocookie.net/wutheringwaves/images/0/08/Hsin_Full_Sprite.png/revision/latest?cb=20261001060352" }
-                ]
-            },
-            {
-                id: "best-story",
-                title: "Best Story",
-                tileTopic: "Story",
-                thaiTitle: "เนื้อเรื่องยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "คบเพลิงดาราใต้ทุ่งน้ำแข็ง", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_29.png" },
-                    { name: "ดวงดารานำทางสุดขอบฟ้า", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_31.png" },
-                    { name: "หมู่ดาวแห่งคืนวาน", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_36.png" },
-                    { name: "กมลนิมิตมายาลักษณ์", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_46.png" },
-                    { name: "ช่อดอกไม้แด่วันพรุ่งนี้", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/ArchiveView/T_ArchiveView_47.png" }
-                ]
-            },
-            {
-                id: "best-npc",
-                title: "Best NPC",
-                tileTopic: "NPC",
-                thaiTitle: "ตัวละคร NPC ยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "ผู้ทอบัญชา", media: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdz29mx2JOp9ZYtdVowIHOWiIvSNkFCg-jZ6LklyL5gQ&s=10" },
-                    { name: "Nivora", media: "https://static.wikia.nocookie.net/wutheringwaves/images/4/45/NPC_Nivora.png/revision/latest?cb=20260314181302" },
-                    { name: "I.R.I.S.", media: "https://preview.redd.it/this-is-the-best-girl-in-wuwa-u-cant-change-my-mind-v0-o5bons60f4bg1.jpg?width=1080&crop=smart&auto=webp&s=6b02cab4d4f02ea7f9e06987b5204f3d98f93590" },
-                    { name: "Gyokuro", media: "https://static.wikia.nocookie.net/wutheringwaves/images/2/24/NPC_Gyokuro.jpg/revision/latest?cb=20260430203739" },
-                    { name: "Liangyu", media: "https://static.wikia.nocookie.net/wutheringwaves/images/4/4e/NPC_Lingfang.jpg/revision/latest?cb=20260726185549" },
-                    { name: "Liam", media: "https://pbs.twimg.com/media/HXcPZmaWwAAsjuO?format=jpg&name=large" },
-                    { name: "Grimm", media: "https://pbs.twimg.com/amplify_video_thumb/2122228317319462912/img/eOIKLhdo-Stn75wN.jpg" }
-                ]
-            },
-            {
-                id: "best-map-design",
-                title: "Best Map Design",
-                tileTopic: "Map Design",
-                thaiTitle: "การออกแบบแผนที่ยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "สถาบันสตาร์ทอร์ช", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore36110.png" },
-                    { name: "เส้นทางสตาร์เวิร์ด", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore36102.png" },
-                    { name: "ป่าบียาร์เตอร์", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore36106.png" },
-                    { name: "เศษซากแห่งความมืดบอด", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore41004.png" },
-                    { name: "เทือกเขาฟางฉิง", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore44002.png" },
-                    { name: "ขุนเขาเสวียนโยว", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore44004.png" },
-                    { name: "แกนมายาข่ายสวรรค์", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/MapExplore/T_MapExplore46.png" }
-                ]
-            },
-            {
-                id: "best-boss-design",
-                title: "Best Boss Design",
-                tileTopic: "Boss Design",
-                thaiTitle: "การออกแบบบอสยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "Reactor Husk", media: "https://static.wikia.nocookie.net/wutheringwaves/images/6/66/Reactor_Husk_Icon.png/revision/latest/scale-to-width/360?cb=20260106115724" },
-                    { name: "Sigillum", media: "https://static.wikia.nocookie.net/wutheringwaves/images/e/eb/Sigillum_Icon.png/revision/latest/scale-to-width/360?cb=20260205215406" },
-                    { name: "Nameless Explorer", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34026_UI.png" },
-                    { name: "Aleph-1's Creation", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34027_UI.png" },
-                    { name: "Thousand-Puppet Pavilion", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34031_UI.png" },
-                    { name: "Calamity Effigy", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34032_UI.png" },
-                    { name: "Suhsin the Inevitable", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34033_UI.png" }
-                ]
-            },
-            {
-                id: "best-boss-fight-gameplay",
-                title: "Best Boss Fight gameplay",
-                tileTopic: "Boss Fight Gameplay",
-                thaiTitle: "เกมเพลย์การต่อสู้บอสยอดเยี่ยม",
-                type: "image",
-                nominees: [
-                    { name: "Voidworm", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34024_UI.png" },
-                    { name: "Sigillum", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34025_0_UI.png" },
-                    { name: "Denia", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34028_UI.png" },
-                    { name: "Aleph-1's Creation", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34027_UI.png" },
-                    { name: "Suhsin the Inevitable", media: "https://s3-storage-api.encore.moe/resource/Data/Game/Aki/UI/UIResources/Common/Image/IconMonsterHead/T_IconMonsterHead_34033_1_UI.png" }
-                ]
-            },
-            {
-                id: "best-vocal-in-game-ost",
-                title: "Best Vocal In-Game OST",
-                tileTopic: "Vocal In-Game OST",
-                thaiTitle: "เพลงร้องประกอบในเกมยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "Unfinished Journey", youtubeId: "wiXzbkjuJao" },
-                    { name: "A Small Miracle", youtubeId: "bPS8Ii6Ef14" },
-                    { name: "When Snow Melts into Spring", youtubeId: "SOWVPmLS9Yg" },
-                    { name: "Unraveling of a Fantasy", youtubeId: "ifhr81AuYI4" },
-                    { name: "Moments Captured Among the Stars", youtubeId: "HszXyiAtBwo" },
-                    { name: "Hear the Wind Sing", youtubeId: "yA8jQc2KneE" },
-                    { name: "Moon Over a Thousand Peaks", youtubeId: "JKBHEKxndkE" }
-                ]
-            },
-            {
-                id: "best-story-ost",
-                title: "Best Story OST",
-                tileTopic: "Story OST",
-                thaiTitle: "เพลงประกอบเนื้อเรื่องยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "Throttle Up", youtubeId: "1E7LHv5nBNo" },
-                    { name: "Voyaging Star's Farewell", youtubeId: "0HrdRGuF2Y8" },
-                    { name: "Homecoming Star from the Unbound", youtubeId: "7nwzaBOmiYc" },
-                    { name: "Heart of Lahai-Roi", youtubeId: "Gp0Jbhu0FWA" },
-                    { name: "Song of Xuanling", youtubeId: "jgWBRVy3uIg" },
-                    { name: "Moon's Voice Ends, Heart's Light Shines", youtubeId: "V85iC-i9Id4" },
-                    { name: "A Bouquet for Tomorrow", youtubeId: "fCBDEu6-B30" }
-                ]
-            },
-            {
-                id: "best-bgm-ost",
-                title: "Best BGM OST",
-                tileTopic: "BGM OST",
-                thaiTitle: "ดนตรีประกอบฉากยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "The Sound of Midday Bells", youtubeId: "o9_4YO2B434" },
-                    { name: "Your Way Here", youtubeId: "QZKsyuWbv_o" },
-                    { name: "Nihility and Causality", youtubeId: "lb6ONWg8cgQ" },
-                    { name: "The Only Real World", youtubeId: "sRUkkaSHQgc" },
-                    { name: "Train to Slumberland", youtubeId: "Cajq7MG4OYw" },
-                    { name: "Happiness in Tiny Hands", youtubeId: "8rkIjvwr22c" },
-                    { name: "The Dawn That Sheds Its Blue", youtubeId: "IM_Cw37N3nU" }
-                ]
-            },
-            {
-                id: "best-boss-ost",
-                title: "Best Boss OST",
-                tileTopic: "Boss OST",
-                thaiTitle: "เพลงประกอบบอสยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "Q.E.D", youtubeId: "2l9Q9Y-p_sc" },
-                    { name: "Let the Skies Boil", youtubeId: "1uBjA12ICOI" },
-                    { name: "Tomorrow, the Stars Halt", youtubeId: "g-HEYxeBroc" },
-                    { name: "Tainted Notes, Fractured Verses", youtubeId: "xLbktfUn-o4" },
-                    { name: "Sum of Ten Thousand Voices", youtubeId: "jbO92F5brJY" }
-                ]
-            },
-            {
-                id: "best-resonator-ep",
-                title: "Best Resonator EP",
-                tileTopic: "Resonator EP",
-                thaiTitle: "เพลงประจำตัวละครยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "Lynae - Catch Me if You Can", youtubeId: "b3AG_ZZlhLg" },
-                    { name: "Aemeath - Paper Plane", youtubeId: "lla6KQIXGKg" },
-                    { name: "Sigrika - L!!!!ght", youtubeId: "FIEt1VxlDvs" },
-                    { name: "Denia - Decensus Ad Nihilum", youtubeId: "cuVADrQ3fQI" },
-                    { name: "Suisui - When Spring Returns", youtubeId: "wtk8NOzyX9s" },
-                    { name: "Jingran - No One Told Me", youtubeId: "x-94Q2zfinI" },
-                    { name: "Lily - Lily Grace", youtubeId: "hSSIe5SbksE" }
-                ]
-            },
-            {
-                id: "best-character-showcase",
-                title: "Best Resonator Showcase",
-                tileTopic: "Resonator Showcase",
-                thaiTitle: "วิดีโอเปิดตัวตัวละครยอดเยี่ยม",
-                type: "youtube",
-                nominees: [
-                    { name: "Mornye - VERY FIRST STAR", youtubeId: "ziAGnHy-gUQ" },
-                    { name: "Aemeath — GRADUATION SHOW", youtubeId: "H8gGJgMvr9w" },
-                    { name: "Luuk Herssen — PUTRID TRUTH", youtubeId: "gF7Ff_YbU0E" },
-                    { name: "Hiyuki - LET THERE BE SNOW", youtubeId: "qUD2e2OS1zw" },
-                    { name: "Denia - Human Mimicry Protocol", youtubeId: "rtMnPOV3DO8" },
-                    { name: "Hsin - A DREAM'S END", youtubeId: "a3zMk49qpwI" },
-                    { name: "Lily - FORGET FEAR", youtubeId: "UsMJGfLeNiA" }
-                ]
-            },
-            {
-                id: "best-meme",
-                title: "Best Meme",
-                tileTopic: "Meme",
-                thaiTitle: "มีมยอดเยี่ยมแห่งปี",
-                type: "image",
-                nominees: [
-                    { name: "Phibi chubi", media: "https://www.chibiwiki.com/img/wiki/responsive/fibi-3c7m-23b5d68c8c7d-320.webp" },
-                    { name: "Matasaburo Meme", media: "https://i.ytimg.com/vi/oYg_JzoHKpQ/frame0.jpg" },
-                    { name: "Potential Girl", media: "https://media.tenor.com/bn_WY8d8eDsAAAAe/chisa-wuwa-potential.png" },
-                    { name: "อมมั้ย", media: "https://scontent.fphs1-1.fna.fbcdn.net/v/t39.30808-6/641524387_122122715073005603_2392636816828414242_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFB38Cr0xsWDFRWTwqhV3S1HOHwGqqQkEsc4fAaqpCQS9v3IENwydwh8yJ7fGIdKxEDy3AmFqgvRlUb-4xvOlyK&_nc_ohc=sX1sYVlmd-4Q7kNvwGri-Gm&_nc_oc=Adp7vU7t6eAAXhA5uo9HsHfzkcb5O_W1pDWDMjwEhN4K7VyIbICa3q3GedJrAJUAcIk&_nc_zt=23&_nc_ht=scontent.fphs1-1.fna&_nc_gid=cgcN6Unh0FfxKQPgC2_C_g&_nc_ss=7b3a8&oh=00_AQV-4BCwM8MpKgnR52UBN9BJf7KH4HWpoP2klAK3D1XQcA&oe=6B202792" },
-                    { name: "Nivora… เอ่อ นั่นแหละ", media: "https://i.redd.it/nxdmu8c4ndmg1.png" }
-                ]
-            }
-        ];
-
-        // =========================================================================
-        // 2. GOOGLE SIGN-IN CONFIG, PER-ACCOUNT VOTE STORE & YOUTUBE RESOLVER
-        // =========================================================================
-        // [CONFIG] ใส่ Google OAuth 2.0 Client ID ของคุณที่นี่เมื่อนำขึ้นเว็บจริง
-        // สร้างได้ที่ https://console.cloud.google.com/apis/credentials (Authorized JavaScript origins = โดเมนเว็บของคุณ)
-        const GOOGLE_CLIENT_ID = "366643402367-u0asb6h054b2s0fdq2h06a5bjkir5qr7.apps.googleusercontent.com";
-
-        // [OPTIONAL FIREBASE CONFIG] หากต้องการเก็บผลโหวตลงฐานข้อมูลกลาง Firestore เพื่อกันการล้าง Cache/เปลี่ยนเครื่อง
-        // ให้ใส่ค่า firebaseConfig ของคุณที่นี่ (หากเว้นว่าง ระบบจะผูกสิทธิ์กับบัญชี Google ในเบราว์เซอร์ให้อัตโนมัติ)
-        const FIREBASE_CONFIG = null;
-        /* ตัวอย่าง:
-        const FIREBASE_CONFIG = {
-            apiKey: "...",
-            authDomain: "...",
-            projectId: "..."
-        };
-        */
-
-        // [TEST MODE] Keep Google Login session in localStorage,
-        // but DO NOT persist votes so you can test voting repeatedly without re-logging in.
-        const STORAGE_KEY_SESSION = 'ww2026_google_session_v1';
-
-        let firestoreDb = null;
-        if (FIREBASE_CONFIG && window.firebase) {
-            try {
-                if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
-                firestoreDb = firebase.firestore();
-            } catch (err) {
-                console.warn('Firebase init skipped:', err);
-            }
-        }
+        const STORAGE_KEY_SESSION = 'ww2026_google_id_token';
+        let googleIdToken = null;
+        let signInRequest = 0;
+        let pendingVote = null;
 
         let demoState = {
-            currentUser: null, // { sub, email, name, picture, isDemo }
+            currentUser: null,
             currentCategoryIndex: 0,
             hasAcknowledgedWarning: false,
             votes: {},
             draftSelections: {}
         };
 
-        function decodeJwtPayload(token) {
-            try {
-                const base64Url = token.split('.')[1];
-                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-                const jsonPayload = decodeURIComponent(
-                    atob(base64)
-                        .split('')
-                        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-                        .join('')
-                );
-                return JSON.parse(jsonPayload);
-            } catch (e) {
-                return null;
-            }
-        }
-
-        function saveAccountBallotToStorage(user, ballotPayload) {
-            // Disabled in test mode: votes are not saved so the same account can vote repeatedly
-        }
-
-        async function loadAccountBallotRecord(user) {
-            // Disabled in test mode: always return null so the account starts fresh
-            return null;
-        }
-
-        function isGoogleClientConfigured() {
-            return (
-                GOOGLE_CLIENT_ID &&
-                !GOOGLE_CLIENT_ID.startsWith('YOUR_GOOGLE_CLIENT_ID') &&
-                (window.location.protocol === 'http:' || window.location.protocol === 'https:')
-            );
+        function requestBallot(token, selection) {
+            return fetch('/api/votes', {
+                method: selection ? 'POST' : 'GET',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    ...(selection && { 'Content-Type': 'application/json' })
+                },
+                body: selection ? JSON.stringify(selection) : undefined
+            });
         }
 
         function initGoogleIdentityServices() {
-            if (!isGoogleClientConfigured()) return;
-            if (!window.google || !google.accounts || !google.accounts.id) return;
+            if (!window.google?.accounts?.id) return;
 
             google.accounts.id.initialize({
                 client_id: GOOGLE_CLIENT_ID,
@@ -880,52 +573,47 @@
                 auto_select: false,
                 cancel_on_tap_outside: true
             });
+
+            if (!document.getElementById('google-auth-modal').classList.contains('hidden')) {
+                openAuthGateModal();
+            }
         }
 
-        async function handleGoogleCredentialResponse(response) {
-            const payload = decodeJwtPayload(response.credential);
-            if (!payload || !payload.sub) {
-                showToast('ไม่สามารถอ่านข้อมูลบัญชี Google ได้ กรุณาลองใหม่', 'error');
+        function handleGoogleCredentialResponse(response) {
+            return applySignedInUser(response.credential);
+        }
+
+        async function applySignedInUser(token, restoringSession = false) {
+            const request = ++signInRequest;
+            let record;
+            try {
+                const response = await requestBallot(token);
+                if (request !== signInRequest) return;
+                if (response.status === 401) {
+                    if (restoringSession) sessionStorage.removeItem(STORAGE_KEY_SESSION);
+                    showToast('กรุณาเข้าสู่ระบบด้วย Google อีกครั้ง', 'error');
+                    return;
+                }
+                if (!response.ok) throw new Error('Ballot could not be loaded');
+                record = await response.json();
+            } catch {
+                if (request === signInRequest) {
+                    showToast('โหลดข้อมูลโหวตไม่สำเร็จ กรุณาลองใหม่', 'error');
+                }
                 return;
             }
-            const userObj = {
-                sub: payload.sub,
-                email: payload.email || '',
-                name: payload.name || payload.email || 'Google User',
-                picture: payload.picture || '',
-                isDemo: false
-            };
-            await applySignedInUser(userObj);
-        }
+            if (request !== signInRequest) return;
 
-        async function signInWithDemoGoogleAccount(email, name) {
-            const avatarSvg = `data:image/svg+xml;utf8,${encodeURIComponent(
-                `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#F5C542"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="28" fill="#080B10">${name.charAt(0).toUpperCase()}</text></svg>`
-            )}`;
-            await applySignedInUser({
-                sub: 'google_' + email.toLowerCase(),
-                email,
-                name,
-                picture: avatarSvg,
-                isDemo: true
-            });
-        }
-
-        async function applySignedInUser(userObj) {
+            const userObj = record.user;
+            googleIdToken = token;
             demoState.currentUser = userObj;
+            demoState.currentCategoryIndex = 0;
             demoState.draftSelections = {};
+            demoState.votes = record.votes;
+            demoState.hasAcknowledgedWarning = Object.keys(record.votes).length > 0;
             try {
-                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(userObj));
-            } catch (_) {}
-
-            const existingRecord = await loadAccountBallotRecord(userObj);
-            if (existingRecord) {
-                demoState.votes = existingRecord.votes || {};
-                demoState.hasAcknowledgedWarning = !!existingRecord.hasAcknowledgedWarning || Object.keys(demoState.votes).length > 0;
-            } else {
-                demoState.votes = {};
-                demoState.hasAcknowledgedWarning = false;
-            }
+                sessionStorage.setItem(STORAGE_KEY_SESSION, token);
+            } catch {}
 
             closeAuthGateModal();
             updateAuthUI();
@@ -945,6 +633,8 @@
         }
 
         function signOutGoogleUser() {
+            signInRequest++;
+            googleIdToken = null;
             if (window.google && google.accounts && google.accounts.id) {
                 try { google.accounts.id.disableAutoSelect(); } catch (_) {}
             }
@@ -955,7 +645,7 @@
             demoState.currentCategoryIndex = 0;
 
             try {
-                localStorage.removeItem(STORAGE_KEY_SESSION);
+                sessionStorage.removeItem(STORAGE_KEY_SESSION);
             } catch (_) {}
 
             updateAuthUI();
@@ -967,11 +657,11 @@
         function openAuthGateModal() {
             const modal = document.getElementById('google-auth-modal');
             const gisContainer = document.getElementById('gis-button-container');
-            const unconfiguredPanel = document.getElementById('gis-unconfigured-panel');
+            const gisLoadMessage = document.getElementById('gis-load-message');
 
             gisContainer.innerHTML = '';
-            if (isGoogleClientConfigured() && window.google && google.accounts && google.accounts.id) {
-                unconfiguredPanel.classList.add('hidden');
+            if (window.google?.accounts?.id) {
+                gisLoadMessage.classList.add('hidden');
                 google.accounts.id.renderButton(gisContainer, {
                     theme: 'filled_black',
                     size: 'large',
@@ -981,7 +671,7 @@
                     locale: 'th'
                 });
             } else {
-                unconfiguredPanel.classList.remove('hidden');
+                gisLoadMessage.classList.remove('hidden');
             }
 
             modal.classList.remove('hidden');
@@ -1196,18 +886,16 @@
             initGoogleIdentityServices();
             window.addEventListener('load', initGoogleIdentityServices);
 
-            // Restore active Google login session across refreshes (without restoring votes)
-            try {
-                const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEY_SESSION) || 'null');
-                if (savedSession && savedSession.sub) {
-                    demoState.currentUser = savedSession;
-                }
-            } catch (_) {}
-
             updateAuthUI();
             updateProgressUI();
             showLandingView();
             lucide.createIcons();
+
+            let token;
+            try {
+                token = sessionStorage.getItem(STORAGE_KEY_SESSION);
+            } catch {}
+            if (token) await applySignedInUser(token, true);
         }
 
         function renderLandingCategoriesGrid() {
@@ -1318,10 +1006,6 @@
         function acceptWarningAndStart() {
             if (!requireGoogleAuth()) return;
             demoState.hasAcknowledgedWarning = true;
-            saveAccountBallotToStorage(demoState.currentUser, {
-                hasAcknowledgedWarning: true,
-                votes: demoState.votes
-            });
             closePreVoteWarningModal();
             enterVotingInterface();
         }
@@ -1609,7 +1293,10 @@
             const btn = document.getElementById('btn-confirm-vote');
             const btnText = document.getElementById('btn-confirm-text');
 
-            if (isLocked) {
+            if (pendingVote?.user === demoState.currentUser) {
+                btn.disabled = true;
+                btnText.textContent = 'กำลังบันทึกโหวต…';
+            } else if (isLocked) {
                 btn.disabled = true;
                 btn.className = 'w-full sm:w-auto px-7 py-3.5 bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed';
                 btnText.textContent = 'ยืนยันและล็อกผลโหวตสาขานี้แล้ว';
@@ -1632,39 +1319,73 @@
             }
         }
 
-        function confirmCategoryVote() {
+        async function confirmCategoryVote() {
             if (!requireGoogleAuth()) return;
-            const cat = CATEGORIES[demoState.currentCategoryIndex];
-            if (demoState.votes[cat.id]?.locked) return;
+            const user = demoState.currentUser;
+            const categoryIndex = demoState.currentCategoryIndex;
+            const cat = CATEGORIES[categoryIndex];
+            if (demoState.votes[cat.id]?.locked || pendingVote?.user === user) return;
 
-            const chosen = (demoState.draftSelections[cat.id] || '').trim();
-            if (!chosen) {
+            const nominee = demoState.draftSelections[cat.id];
+            if (!nominee) {
                 showToast('กรุณาเลือกผู้เข้าชิงก่อนกดยืนยันโหวต', 'error');
                 return;
             }
 
-            demoState.votes[cat.id] = {
-                nominee: chosen,
-                locked: true,
-                votedAt: new Date().toISOString()
-            };
+            const submission = { user };
+            pendingVote = submission;
+            updateConfirmButtonState();
+            let vote;
+            let alreadyLocked;
+            try {
+                const response = await requestBallot(googleIdToken, { categoryId: cat.id, nominee });
+                if (demoState.currentUser !== user) return;
+                if (response.status === 401) {
+                    signOutGoogleUser();
+                    showToast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง', 'error');
+                    openAuthGateModal();
+                    return;
+                }
+                alreadyLocked = response.status === 409;
+                if (!response.ok && !alreadyLocked) throw new Error('Vote could not be saved');
+                ({ vote } = await response.json());
+            } catch {
+                if (demoState.currentUser === user) {
+                    showToast('บันทึกโหวตไม่สำเร็จ กรุณาลองอีกครั้ง', 'error');
+                }
+                return;
+            } finally {
+                if (pendingVote === submission) pendingVote = null;
+                if (demoState.currentUser === user) updateConfirmButtonState();
+            }
+            if (demoState.currentUser !== user) return;
+
+            demoState.votes[cat.id] = vote;
             delete demoState.draftSelections[cat.id];
-
-            // Save locked vote directly to this Google account's record
-            saveAccountBallotToStorage(demoState.currentUser, {
-                hasAcknowledgedWarning: true,
-                votes: demoState.votes
-            });
-
             updateProgressUI();
-            showToast(`บันทึกและล็อกผลโหวต "${chosen}" ในบัญชี ${demoState.currentUser.email} แล้ว`, 'success');
+            if (alreadyLocked) {
+                showToast(`บัญชีนี้ยืนยันโหวต "${vote.nominee}" ในสาขานี้แล้ว`, 'info');
+            } else {
+                showToast(`บันทึกและล็อกผลโหวต "${vote.nominee}" แล้ว`, 'success');
+            }
+
+            if (!document.getElementById('summary-section').classList.contains('hidden')) {
+                showSummaryView();
+                return;
+            }
+            if (document.getElementById('voting-section').classList.contains('hidden')) {
+                showLandingView();
+                return;
+            }
+            if (demoState.currentCategoryIndex !== categoryIndex) {
+                renderCurrentCategory();
+                return;
+            }
 
             const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
 
             if (lockedCount === CATEGORIES.length) {
-                setTimeout(() => {
-                    showSummaryView();
-                }, 450);
+                showSummaryView();
             } else {
                 let nextIdx = CATEGORIES.findIndex((c, i) => i > demoState.currentCategoryIndex && !demoState.votes[c.id]?.locked);
                 if (nextIdx === -1) {
@@ -1759,15 +1480,6 @@
             renderCurrentCategory();
         }
 
-        function resetDemoVotes() {
-            demoState.currentCategoryIndex = 0;
-            demoState.votes = {};
-            demoState.draftSelections = {};
-            updateProgressUI();
-            showToast('รีเซ็ตข้อมูลการโหวตทั้งหมดเรียบร้อยแล้ว (ยังคงล็อกอินอยู่)', 'info');
-            showLandingView();
-        }
-
         function copyBallotText() {
             let lines = [
                 `🏆 Best of Wuthering Waves 2026 by Ku-Bot Factory`,
@@ -1811,9 +1523,10 @@
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium animate-slide-up ${colors}`;
             toast.innerHTML = `
                 <i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i>
-                <span>${message}</span>
+                <span></span>
             `;
 
+            toast.querySelector('span').textContent = message;
             container.appendChild(toast);
             lucide.createIcons();
 
