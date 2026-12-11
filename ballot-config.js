@@ -220,7 +220,7 @@ const CATEGORIES = [
             { name: "Matasaburo Meme", media: "https://i.ytimg.com/vi/oYg_JzoHKpQ/frame0.jpg" },
             { name: "Potential Girl", media: "https://media.tenor.com/bn_WY8d8eDsAAAAe/chisa-wuwa-potential.png" },
             { name: "อมมั้ย", media: "https://scontent.fphs1-1.fna.fbcdn.net/v/t39.30808-6/641524387_122122715073005603_2392636816828414242_n.jpg?stp=dst-jpg_tt6&cstp=mx1920x1080&ctp=s1920x1080&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFB38Cr0xsWDFRWTwqhV3S1HOHwGqqQkEsc4fAaqpCQS9v3IENwydwh8yJ7fGIdKxEDy3AmFqgvRlUb-4xvOlyK&_nc_ohc=sX1sYVlmd-4Q7kNvwGri-Gm&_nc_oc=Adp7vU7t6eAAXhA5uo9HsHfzkcb5O_W1pDWDMjwEhN4K7VyIbICa3q3GedJrAJUAcIk&_nc_zt=23&_nc_ht=scontent.fphs1-1.fna&_nc_gid=cgcN6Unh0FfxKQPgC2_C_g&_nc_ss=7b3a8&oh=00_AQV-4BCwM8MpKgnR52UBN9BJf7KH4HWpoP2klAK3D1XQcA&oe=6B202792" },
-            { name: "Nivora… ท่าแปลกๆ", media: "https://i.redd.it/nxdmu8c4ndmg1.png" }
+            { name: "Nivora… ท่าแปลกๆ", media: "https://i.redd.it/nxdmu8c4ndmg1.png" },
             { name: "Nounou", media: "https://preview.redd.it/phrolova-by-lunara-fawn-v0-e7ppulnshzef1.jpeg?width=507&format=pjpg&auto=webp&s=e55306d4067cbe0618f9a40971593a12012dca01" }
         ]
     }
