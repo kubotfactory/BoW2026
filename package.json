@@ -1,0 +1,7 @@
+{
+  "name": "bow2026",
+  "private": true,
+  "dependencies": {
+    "google-auth-library": "^10.0.0"
+  }
+}
