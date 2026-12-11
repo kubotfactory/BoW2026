@@ -227,6 +227,12 @@
 
                     <div id="landing-categories-grid" class="mt-7 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"></div>
 
+                    <div id="voting-countdown-box" class="mt-7 w-full max-w-xl mx-auto px-5 py-4 bg-tethys-surface/95 border border-tethys-gold/40 text-center shadow-lg shadow-black/20">
+                        <div id="voting-countdown-heading" class="text-xs sm:text-sm font-bold tracking-widest text-tethys-gold">เปิดระบบโหวตในอีก</div>
+                        <div id="voting-countdown" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white tabular-nums" aria-live="polite">กำลังตรวจสอบเวลา…</div>
+                        <div id="voting-countdown-note" class="mt-1 text-[11px] sm:text-xs text-tethys-muted">12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)</div>
+                    </div>
+
                     <div id="landing-auth-status-box" class="mt-7 w-full max-w-xl mx-auto px-4 py-3 bg-tethys-surface/95 backdrop-blur-md border border-tethys-gold/35 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
                         <div class="flex items-center gap-3 min-w-0">
                             <div id="landing-auth-icon-wrap" class="w-9 h-9 shrink-0 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center">
@@ -479,6 +485,53 @@
 
     <script src="./ballot-config.js"></script>
     <script>
+        // กำหนดเวลาเปิดโหวต: 12 ธันวาคม 2026 เวลา 10:00 น. (ประเทศไทย, UTC+7)
+        const VOTING_OPENS_AT = new Date('2026-12-12T10:00:00+07:00').getTime();
+        let votingCountdownTimer = null;
+
+        function isVotingOpen() {
+            return Date.now() >= VOTING_OPENS_AT;
+        }
+
+        function requireVotingOpen() {
+            if (isVotingOpen()) return true;
+            showToast('ระบบโหวตจะเปิดวันที่ 12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)', 'info');
+            showLandingView();
+            return false;
+        }
+
+        function updateVotingCountdown() {
+            const box = document.getElementById('voting-countdown-box');
+            if (!box) return;
+            const heading = document.getElementById('voting-countdown-heading');
+            const display = document.getElementById('voting-countdown');
+            const note = document.getElementById('voting-countdown-note');
+            const remaining = VOTING_OPENS_AT - Date.now();
+
+            if (remaining <= 0) {
+                heading.textContent = 'ระบบโหวตเปิดแล้ว';
+                display.textContent = 'สามารถเริ่มโหวตได้เลย!';
+                note.textContent = 'ขอให้สนุกกับ Best of Wuthering Waves 2026';
+                if (votingCountdownTimer) {
+                    clearInterval(votingCountdownTimer);
+                    votingCountdownTimer = null;
+                }
+                return;
+            }
+
+            const totalSeconds = Math.floor(remaining / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            const pad = value => String(value).padStart(2, '0');
+            display.textContent = days > 0
+                ? `${days} วัน ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+                : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+            heading.textContent = 'เปิดระบบโหวตในอีก';
+            note.textContent = '12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)';
+        }
+
         const STORAGE_KEY_SESSION = 'ww2026_google_id_token';
         let googleIdToken = null;
         let signInRequest = 0;
@@ -825,6 +878,10 @@
             updateAuthUI();
             updateProgressUI();
             showLandingView();
+            updateVotingCountdown();
+            if (!votingCountdownTimer && !isVotingOpen()) {
+                votingCountdownTimer = setInterval(updateVotingCountdown, 1000);
+            }
             lucide.createIcons();
 
             let token;
@@ -924,11 +981,13 @@
         }
 
         function handleStartVotingClick() {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             openPreVoteWarningModal();
         }
 
         function handleContinueVotingClick() {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
             if (lockedCount === CATEGORIES.length) {
@@ -939,6 +998,7 @@
         }
 
         function acceptWarningAndStart() {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             demoState.hasAcknowledgedWarning = true;
             closePreVoteWarningModal();
@@ -946,6 +1006,7 @@
         }
 
         function enterVotingInterface() {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             document.getElementById('landing-section').classList.add('hidden');
             document.getElementById('landing-section').classList.remove('flex');
@@ -1194,6 +1255,7 @@
         }
 
         function selectNominee(categoryId, nomineeName) {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             if (demoState.votes[categoryId]?.locked) return;
             demoState.draftSelections[categoryId] = nomineeName;
@@ -1234,6 +1296,7 @@
         }
 
         async function confirmCategoryVote() {
+            if (!requireVotingOpen()) return;
             if (!requireGoogleAuth()) return;
             const user = demoState.currentUser;
             const categoryIndex = demoState.currentCategoryIndex;
