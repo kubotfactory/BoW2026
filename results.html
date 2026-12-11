@@ -25,6 +25,52 @@
         table { width: 100%; border-collapse: collapse; font-size: .95rem; }
         th, td { padding: .48rem 0; border-top: 1px solid #26303e; text-align: left; }
         th:last-child, td:last-child { padding-left: .8rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+        .login-heading { display: none; }
+        body:has(#sign-in:not([hidden])) {
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(90deg, #080b10 0%, #080b10bd 45%, #080b1020 100%),
+                #080b10 url('./img/background.jpg') 70% center / cover no-repeat;
+        }
+        body:has(#sign-in:not([hidden])) header { background: #080b10c9; }
+        body:has(#sign-in:not([hidden])) header h1 { display: none; }
+        body:has(#sign-in:not([hidden])) header .eyebrow { color: #f8fafc; letter-spacing: .04em; }
+        body:has(#sign-in:not([hidden])) main {
+            box-sizing: border-box;
+            width: 100%;
+            flex: 1;
+            display: grid;
+            align-content: center;
+            padding-block: 3rem;
+        }
+        body:has(#sign-in:not([hidden])) .actions {
+            box-sizing: border-box;
+            width: min(100%, 450px);
+            display: grid;
+            gap: 0;
+            padding: clamp(1.25rem, 5vw, 3rem);
+            border: 1px solid #e0b45342;
+            border-top: 3px solid #f5c542;
+            border-radius: 0 0 18px 18px;
+            background: #10151e;
+            box-shadow: 0 24px 64px #0008;
+        }
+        body:has(#sign-in:not([hidden])) .login-heading { display: block; margin-bottom: .65rem; }
+        .login-heading img { display: block; width: 48px; height: 48px; margin-bottom: 1.25rem; }
+        .login-heading h1 { margin: 0; line-height: 1.25; }
+        body:has(#sign-in:not([hidden])) .status { font-size: .94rem; line-height: 1.65; }
+        #sign-in:not([hidden]) { margin-top: 1.6rem; min-height: 44px; }
+        body:has(#sign-in:not([hidden])) #refresh:not([hidden]) { margin-top: .75rem; justify-self: start; }
+        body:has(#sign-in:not([hidden])) .grid:empty { display: none; }
+        @media (max-width: 620px) {
+            body:has(#sign-in:not([hidden])) {
+                background: linear-gradient(#080b103f, #080b10cf 60%, #080b10),
+                    #080b10 url('./img/background.jpg') 80% top / cover no-repeat;
+            }
+            body:has(#sign-in:not([hidden])) main { justify-items: center; padding-inline: 1rem; }
+        }
     </style>
 </head>
 <body>
@@ -36,9 +82,13 @@
     </header>
     <main class="wrap">
         <div class="actions">
+            <div class="login-heading">
+                <img src="./img/icon.png" width="48" height="48" alt="">
+                <h1>คะแนนโหวตรวม</h1>
+            </div>
+            <p id="status" class="status" role="status">ใช้บัญชี Google ของผู้จัดเพื่อดูคะแนนรวม</p>
             <div id="sign-in"></div>
             <button id="refresh" type="button" hidden>อัปเดตคะแนน</button>
-            <p id="status" class="status" role="status">เข้าสู่ระบบด้วยบัญชี Google ของผู้จัดเพื่อดูคะแนน</p>
         </div>
         <div id="results" class="grid"></div>
     </main>
@@ -122,7 +172,7 @@
                     loadResults();
                 }
             });
-            google.accounts.id.renderButton(signIn, { theme: 'filled_black', size: 'large', locale: 'th' });
+            google.accounts.id.renderButton(signIn, { theme: 'outline', shape: 'pill', size: 'large', width: '240', locale: 'th' });
         });
     </script>
 </body>
