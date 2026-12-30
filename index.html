@@ -163,7 +163,6 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-tethys-gold/30 selection:text-tethys-goldBright">
-    <!-- ส่วน body และ script คงเดิมตามไฟล์ต้นฉบับ -->
     <!-- TOP HEADER BAR (YELLOW BG, BLACK TEXT, img/icon.png) -->
     <header class="sticky top-0 z-30 bg-[#F5C542] text-black border-b border-black/20 shadow-md">
         <div class="max-w-[1560px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
@@ -228,9 +227,9 @@
                     <div id="landing-categories-grid" class="mt-7 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"></div>
 
                     <div id="voting-countdown-box" class="mt-7 w-full max-w-xl mx-auto px-5 py-4 bg-tethys-surface/95 border border-tethys-gold/40 text-center shadow-lg shadow-black/20">
-                        <div id="voting-countdown-heading" class="text-xs sm:text-sm font-bold tracking-widest text-tethys-gold">เปิดระบบโหวตในอีก</div>
+                        <div id="voting-countdown-heading" class="text-xs sm:text-sm font-bold tracking-widest text-tethys-gold">ปิดระบบโหวตในอีก</div>
                         <div id="voting-countdown" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white tabular-nums" aria-live="polite">กำลังตรวจสอบเวลา…</div>
-                        <div id="voting-countdown-note" class="mt-1 text-[11px] sm:text-xs text-tethys-muted">12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)</div>
+                        <div id="voting-countdown-note" class="mt-1 text-[11px] sm:text-xs text-tethys-muted">31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7 / เวลามาตรฐานไทย)</div>
                     </div>
 
                     <div id="landing-auth-status-box" class="mt-7 w-full max-w-xl mx-auto px-4 py-3 bg-tethys-surface/95 backdrop-blur-md border border-tethys-gold/35 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
@@ -485,17 +484,66 @@
 
     <script src="./ballot-config.js"></script>
     <script>
-        // กำหนดเวลาเปิดโหวต: 12 ธันวาคม 2026 เวลา 10:00 น. (ประเทศไทย, UTC+7)
-        const VOTING_OPENS_AT = new Date('2026-12-12T10:00:00+07:00').getTime();
+        // กำหนดเวลาล็อกปิดโหวต: 31 ธันวาคม 2569 (2026) เวลา 23:59 น. (ประเทศไทย, UTC+7)
+        const VOTING_CLOSES_AT = new Date('2026-12-31T23:59:00+07:00').getTime();
         let votingCountdownTimer = null;
 
+        // ชดเชยเวลาให้ตรงกับเวลากลาง (UTC+7 / Asia/Bangkok) โดยไม่ขึ้นกับนาฬิกาเครื่องผู้ใช้
+        let serverTimeOffsetMs = 0;
+
+        function getSyncedNow() {
+            return Date.now() + serverTimeOffsetMs;
+        }
+
+        async function syncThailandTime() {
+            const timeSources = [
+                async () => {
+                    const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Bangkok', { cache: 'no-store' });
+                    if (!res.ok) throw new Error('worldtimeapi failed');
+                    const data = await res.json();
+                    return typeof data.unixtime === 'number'
+                        ? data.unixtime * 1000
+                        : new Date(data.datetime).getTime();
+                },
+                async () => {
+                    const res = await fetch('https://timeapi.io/api/time/current/zone?timeZone=Asia/Bangkok', { cache: 'no-store' });
+                    if (!res.ok) throw new Error('timeapi failed');
+                    const data = await res.json();
+                    return new Date(data.dateTime + '+07:00').getTime();
+                },
+                async () => {
+                    const res = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
+                    const dateHeader = res.headers.get('date');
+                    if (!dateHeader) throw new Error('No Date header');
+                    return new Date(dateHeader).getTime();
+                }
+            ];
+
+            for (const fetchTime of timeSources) {
+                try {
+                    const reqStart = Date.now();
+                    const serverNow = await fetchTime();
+                    const reqEnd = Date.now();
+                    if (Number.isFinite(serverNow)) {
+                        const estimatedClientTime = (reqStart + reqEnd) / 2;
+                        serverTimeOffsetMs = serverNow - estimatedClientTime;
+                        updateVotingCountdown();
+                        return true;
+                    }
+                } catch (_) {
+                    // ข้ามไปลองแหล่งถัดไป
+                }
+            }
+            return false;
+        }
+
         function isVotingOpen() {
-            return Date.now() >= VOTING_OPENS_AT;
+            return getSyncedNow() < VOTING_CLOSES_AT;
         }
 
         function requireVotingOpen() {
             if (isVotingOpen()) return true;
-            showToast('ระบบโหวตจะเปิดวันที่ 12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)', 'info');
+            showToast('ปิดโหวตแล้ว (ล็อกปิดโหวตเมื่อ 31 ธันวาคม 2569 เวลา 23:59 น. UTC+7)', 'error');
             showLandingView();
             return false;
         }
@@ -506,12 +554,12 @@
             const heading = document.getElementById('voting-countdown-heading');
             const display = document.getElementById('voting-countdown');
             const note = document.getElementById('voting-countdown-note');
-            const remaining = VOTING_OPENS_AT - Date.now();
+            const remaining = VOTING_CLOSES_AT - getSyncedNow();
 
             if (remaining <= 0) {
-                heading.textContent = 'ระบบโหวตเปิดแล้ว';
-                display.textContent = 'สามารถเริ่มโหวตได้เลย!';
-                note.textContent = 'ขอให้สนุกกับ Best of Wuthering Waves 2026';
+                heading.textContent = 'ปิดระบบโหวตแล้ว';
+                display.textContent = 'ล็อกปิดโหวตเรียบร้อยแล้ว';
+                note.textContent = 'ปิดโหวตเมื่อ 31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7)';
                 if (votingCountdownTimer) {
                     clearInterval(votingCountdownTimer);
                     votingCountdownTimer = null;
@@ -528,8 +576,8 @@
             display.textContent = days > 0
                 ? `${days} วัน ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
                 : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-            heading.textContent = 'เปิดระบบโหวตในอีก';
-            note.textContent = '12 ธันวาคม 2026 เวลา 10:00 น. (เวลาไทย)';
+            heading.textContent = 'ปิดระบบโหวตในอีก';
+            note.textContent = '31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7 / เวลามาตรฐานไทย)';
         }
 
         const STORAGE_KEY_SESSION = 'ww2026_google_id_token';
@@ -879,9 +927,11 @@
             updateProgressUI();
             showLandingView();
             updateVotingCountdown();
-            if (!votingCountdownTimer && !isVotingOpen()) {
+            await syncThailandTime();
+            if (!votingCountdownTimer && isVotingOpen()) {
                 votingCountdownTimer = setInterval(updateVotingCountdown, 1000);
             }
+            setInterval(syncThailandTime, 5 * 60 * 1000);
             lucide.createIcons();
 
             let token;
