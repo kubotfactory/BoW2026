@@ -8,7 +8,6 @@
     <link id="favicon-png" rel="icon" type="image/png" sizes="32x32" href="./img/icon.png">
     <link rel="apple-touch-icon" href="./img/icon.png">
     <script>
-        // Fallback favicon loader for live web servers (case-sensitive paths or missing /icon/ folder)
         (function () {
             function applyPngFallback() {
                 var icoLink = document.getElementById('favicon-ico');
@@ -23,29 +22,26 @@
             probe.src = './icon/icon.ico';
         })();
     </script>
-    <!-- Google Identity Services (Sign in with Google) -->
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <title>Best of Wuthering Waves 2026 by Ku-Bot Factory</title>
+    <title>Winners - Best of Wuthering Waves 2026 by Ku-Bot Factory</title>
 
-    <!-- Open Graph / Facebook / Discord Embed (แก้ https://your-domain.com/ เป็นโดเมนจริงของคุณ) -->
-    <meta name="description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <!-- Open Graph / Facebook / Discord Embed -->
+    <meta name="description" content="ประกาศผลผู้ชนะงานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://best-of-wuwa-2026.vercel.app/">
     <meta property="og:site_name" content="Ku-Bot Factory">
-    <meta property="og:title" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
-    <meta property="og:description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <meta property="og:title" content="Winners - Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta property="og:description" content="ประกาศผลผู้ชนะงานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา">
     <meta property="og:image" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
     <meta property="og:image:secure_url" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta property="og:image:alt" content="Best of Wuthering Waves 2026 Winners by Ku-Bot Factory">
     <meta property="og:locale" content="th_TH">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://best-of-wuwa-2026.vercel.app/">
-    <meta name="twitter:title" content="Best of Wuthering Waves 2026 by Ku-Bot Factory">
-    <meta name="twitter:description" content="งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา ร่วมโหวตผู้ชนะในใจคุณได้แล้ววันนี้">
+    <meta name="twitter:title" content="Winners - Best of Wuthering Waves 2026 by Ku-Bot Factory">
+    <meta name="twitter:description" content="ประกาศผลผู้ชนะงานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา">
     <meta name="twitter:image" content="https://best-of-wuwa-2026.vercel.app/img/embed.jpg">
     <meta name="theme-color" content="#F5C542">
 
@@ -82,7 +78,7 @@
                     },
                     animation: {
                         'fade-in': 'fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-                        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+                        'slide-up': 'slideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1)',
                     },
                     keyframes: {
                         fadeIn: {
@@ -90,7 +86,7 @@
                             '100%': { opacity: '1' },
                         },
                         slideUp: {
-                            '0%': { opacity: '0', transform: 'translateY(14px)' },
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
                             '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
@@ -113,7 +109,7 @@
 
         body {
             background-color: #080B10;
-            background-image: linear-gradient(rgba(8, 11, 16, 0.72), rgba(8, 11, 16, 0.82)), url('./img/background.jpg');
+            background-image: linear-gradient(rgba(8, 11, 16, 0.72), rgba(8, 11, 16, 0.86)), url('./img/background.jpg');
             background-size: cover;
             background-position: center center;
             background-attachment: fixed;
@@ -132,42 +128,27 @@
         }
         ::-webkit-scrollbar-thumb {
             background: #1E2634;
-            border-radius: 0px;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #F5C542;
         }
 
-        .archive-card {
+        .winner-card {
             transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
         }
-        .archive-card:hover:not(.locked-card):not(.static-tile) {
+        .winner-card:hover {
             transform: translateY(-4px);
-            border-color: rgba(245, 197, 66, 0.65);
-            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.8), 0 0 20px -6px rgba(245, 197, 66, 0.22);
-        }
-        .archive-card.selected-card {
-            border-color: #F5C542 !important;
-            background-color: #131924;
-            box-shadow: 0 0 28px -4px rgba(245, 197, 66, 0.38) !important;
-        }
-        .archive-card.selected-card .card-action-label {
-            color: #F5C542;
-            font-weight: 700;
-        }
-
-        .square-category-tile {
-            aspect-ratio: 1 / 1;
-            border-radius: 0px;
+            border-color: rgba(245, 197, 66, 0.85);
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.85), 0 0 24px -4px rgba(245, 197, 66, 0.28);
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-tethys-gold/30 selection:text-tethys-goldBright">
-    <!-- TOP HEADER BAR (YELLOW BG, BLACK TEXT, img/icon.png) -->
+    <!-- TOP HEADER BAR -->
     <header class="sticky top-0 z-30 bg-[#F5C542] text-black border-b border-black/20 shadow-md">
-        <div class="max-w-[1560px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-            <button type="button" onclick="showLandingView()" class="flex items-center gap-2.5 min-w-0 text-left group focus:outline-none cursor-pointer">
-                <div class="w-8 h-8 shrink-0 bg-black/10 border border-black/20 flex items-center justify-center p-1 transition-all">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <a href="#top" class="flex items-center gap-2.5 min-w-0 text-left group focus:outline-none">
+                <div class="w-8 h-8 shrink-0 bg-black/10 border border-black/20 flex items-center justify-center p-1">
                     <img src="./img/icon.png" alt="Event Logo" referrerpolicy="strict-origin-when-cross-origin" class="w-full h-full object-contain">
                 </div>
                 <div class="truncate">
@@ -175,283 +156,84 @@
                         Best of Wuthering Waves 2026
                     </div>
                     <div class="text-[10px] font-bold tracking-[0.18em] text-black/80 uppercase truncate">
-                        BY KU-BOT FACTORY
+                        OFFICIAL WINNERS • KU-BOT FACTORY
                     </div>
                 </div>
-            </button>
+            </a>
 
-            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                <div id="header-user-chip" class="hidden items-center gap-2 pl-1.5 pr-2.5 py-1 bg-black/15 border border-black/25 text-xs text-black max-w-[180px] sm:max-w-[240px]">
-                    <img id="header-user-avatar" src="" alt="User" referrerpolicy="no-referrer" class="w-5 h-5 rounded-full object-cover border border-black/30 shrink-0">
-                    <span id="header-user-name" class="font-bold truncate text-[11px] sm:text-xs">Account</span>
-                    <button type="button" onclick="signOutGoogleUser()" title="ออกจากระบบบัญชี Google" class="ml-0.5 text-black/70 hover:text-black transition-colors cursor-pointer shrink-0">
-                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                    </button>
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 bg-black/10 border border-black/20 text-xs text-black font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                    <span>14 สาขา</span>
                 </div>
 
-                <button id="header-signin-btn" type="button" onclick="openAuthGateModal()" class="px-2.5 py-1 bg-black/10 hover:bg-black/20 border border-black/25 text-[11px] sm:text-xs font-bold text-black transition-all flex items-center gap-1.5 cursor-pointer">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                    <span class="hidden md:inline">ยืนยันตัวตน Google</span>
-                    <span class="md:hidden">Sign in</span>
-                </button>
-
-                <div class="flex items-center gap-2 px-2.5 sm:px-3 py-1 bg-black/10 border border-black/20 text-xs text-black">
-                    <span class="text-black/80 font-semibold hidden sm:inline">โหวตแล้ว:</span>
-                    <span id="header-progress-text" class="text-black font-extrabold">0 / 14</span>
-                </div>
-
-                <button type="button" onclick="toggleSummaryView()" class="px-3 sm:px-3.5 py-1.5 bg-black hover:bg-black/85 text-[#F5C542] border border-black text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
-                    <span>สรุปผลโหวต</span>
+                <button type="button" onclick="copyWinnersText()" class="px-3 sm:px-3.5 py-1.5 bg-black hover:bg-black/85 text-[#F5C542] border border-black text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">คัดลอกรายชื่อผู้ชนะ</span>
+                    <span class="sm:hidden">คัดลอก</span>
                 </button>
             </div>
-        </div>
-
-        <div class="w-full h-[3px] bg-black/20">
-            <div id="global-progress-bar" class="h-full bg-black transition-all duration-500" style="width: 0%"></div>
         </div>
     </header>
 
-    <main class="flex-1 w-full flex flex-col">
-        <section id="landing-section" class="flex-1 flex flex-col items-center justify-center animate-fade-in">
-            <div class="relative w-full flex-1 flex flex-col items-center justify-center overflow-hidden py-8 sm:py-12 px-4 sm:px-6">
-                <div class="relative z-10 max-w-[1280px] w-full mx-auto flex flex-col items-center justify-center text-center">
-                    <div class="w-full max-w-4xl mx-auto mb-4 flex items-center justify-center">
-                        <img src="./img/header.png" alt="Best of Wuthering Waves 2026 by Ku-Bot Factory" referrerpolicy="strict-origin-when-cross-origin" class="w-full max-h-[260px] sm:max-h-[320px] object-contain mx-auto select-none">
-                    </div>
-
-                    <p class="mt-1 text-xs sm:text-sm md:text-base text-slate-200 max-w-2xl leading-relaxed text-center">
-                        งานมอบรางวัลประจำปีของชุมชนผู้เล่น Wuthering Waves ทั้งหมด 14 สาขา กดปุ่มด้านล่างเพื่อเข้าสู่หน้าโหวตทีละสาขา
-                    </p>
-
-                    <div id="landing-categories-grid" class="mt-7 w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"></div>
-
-                    <div id="voting-countdown-box" class="mt-7 w-full max-w-xl mx-auto px-5 py-4 bg-tethys-surface/95 border border-tethys-gold/40 text-center shadow-lg shadow-black/20">
-                        <div id="voting-countdown-heading" class="text-xs sm:text-sm font-bold tracking-widest text-tethys-gold">ปิดระบบโหวตในอีก</div>
-                        <div id="voting-countdown" class="mt-2 text-2xl sm:text-3xl font-extrabold text-white tabular-nums" aria-live="polite">กำลังตรวจสอบเวลา…</div>
-                        <div id="voting-countdown-note" class="mt-1 text-[11px] sm:text-xs text-tethys-muted">31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7 / เวลามาตรฐานไทย)</div>
-                    </div>
-
-                    <div id="landing-auth-status-box" class="mt-7 w-full max-w-xl mx-auto px-4 py-3 bg-tethys-surface/95 backdrop-blur-md border border-tethys-gold/35 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div id="landing-auth-icon-wrap" class="w-9 h-9 shrink-0 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center">
-                                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                            </div>
-                            <div class="min-w-0">
-                                <div id="landing-auth-title" class="text-xs sm:text-sm font-bold text-white truncate">
-                                    1 บัญชี Google / 1 สิทธิ์โหวต
-                                </div>
-                                <div id="landing-auth-desc" class="text-[11px] text-tethys-muted truncate">
-                                    กรุณาเข้าสู่ระบบด้วยบัญชี Google เพื่อยืนยันตัวตนก่อนเริ่มลงคะแนน
-                                </div>
-                            </div>
-                        </div>
-                        <button id="btn-landing-switch-account" type="button" onclick="openAuthGateModal()"
-                            class="hidden shrink-0 px-3 py-1.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-[11px] font-semibold text-tethys-gold transition-colors cursor-pointer">
-                            เปลี่ยนบัญชี
-                        </button>
-                    </div>
-
-                    <div class="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-3">
-                        <button id="btn-landing-google-signin" type="button" onclick="openAuthGateModal()"
-                            class="px-8 py-3.5 bg-white hover:bg-slate-100 active:scale-[0.98] text-[#1F1F1F] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-black/40 transition-all flex items-center justify-center gap-3 cursor-pointer">
-                            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                                <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                            </svg>
-                            <span>Sign in with Google เพื่อเริ่มโหวต</span>
-                        </button>
-
-                        <button id="btn-landing-start" type="button" onclick="handleStartVotingClick()"
-                            class="hidden px-9 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#051009] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 transition-all items-center justify-center gap-2.5 cursor-pointer">
-                            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                            <span>เริ่มโหวต (START VOTING)</span>
-                        </button>
-
-                        <button id="btn-landing-continue" type="button" onclick="handleContinueVotingClick()"
-                            class="hidden px-9 py-3.5 bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#051009] font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-emerald-500/25 transition-all items-center justify-center gap-2.5 cursor-pointer">
-                            <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
-                            <span id="btn-landing-continue-text">ดำเนินการโหวตต่อ</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="voting-section" class="hidden flex-1 max-w-[1560px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-col justify-between animate-fade-in">
-            <div class="flex flex-col items-center text-center mb-6 sm:mb-8">
-                <div class="flex items-center gap-2 mb-2.5">
-                    <span id="category-step-badge" class="px-2.5 py-0.5 bg-tethys-gold text-[#080B10] text-[11px] font-extrabold tracking-wider uppercase">
-                        สาขาที่ 1 / 14
-                    </span>
-                    <span id="category-status-badge" class="px-2.5 py-0.5 bg-tethys-surface/90 border border-tethys-border text-[11px] font-semibold text-tethys-gold">
-                        เปิดโหวต
-                    </span>
-                </div>
-
-                <h2 id="category-title" class="category-font text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wide text-white drop-shadow">
-                    Best Resonator Gameplay
-                </h2>
-                <p id="category-subtitle" class="text-xs sm:text-sm text-tethys-muted mt-2 max-w-xl">
-                    เลือกผู้เข้าชิงที่ชื่นชอบที่สุด แล้วกดปุ่มยืนยันด้านล่างเพื่อล็อกผลโหวตสาขานี้
-                </p>
+    <main id="top" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <!-- HERO BANNER -->
+        <section class="text-center flex flex-col items-center animate-fade-in mb-8 sm:mb-12">
+            <div class="w-full max-w-3xl mx-auto mb-3 flex items-center justify-center">
+                <img src="./img/header.png" alt="Best of Wuthering Waves 2026 by Ku-Bot Factory" referrerpolicy="strict-origin-when-cross-origin" class="w-full max-h-[220px] sm:max-h-[270px] object-contain mx-auto select-none">
             </div>
 
-            <div class="w-full my-auto">
-                <div id="nominees-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5"></div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-tethys-gold text-[#080B10] text-xs font-extrabold uppercase tracking-widest mb-3 shadow-lg shadow-tethys-gold/20">
+                <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+                <span>Official Winners Announcement</span>
             </div>
 
-            <div class="mt-8 sm:mt-10 pt-5 border-t border-tethys-border flex flex-col sm:flex-row items-center justify-between gap-4">
-                <button id="btn-prev" type="button" onclick="navigateCategory(-1)"
-                    class="w-full sm:w-auto px-5 py-3 bg-tethys-surface/95 hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-xs sm:text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
-                    <i data-lucide="chevron-left" class="w-4 h-4 text-tethys-gold"></i>
-                    <span>สาขาก่อนหน้า</span>
+            <h1 class="category-font text-2xl sm:text-4xl font-extrabold text-white tracking-wide drop-shadow">
+                ประกาศผลผู้ชนะทั้ง 14 สาขา
+            </h1>
+            <p class="mt-2 text-xs sm:text-sm md:text-base text-slate-300 max-w-2xl leading-relaxed">
+                ขอบคุณชุมชนผู้เล่น Wuthering Waves ทุกคนที่ร่วมโหวต นี่คือรายชื่อผู้ชนะอย่างเป็นทางการในแต่ละสาขาประจำปี 2026
+            </p>
+
+            <!-- FILTER TABS -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+                <button type="button" data-filter="all" onclick="setWinnerFilter('all')" class="filter-btn px-4 py-2 text-xs font-bold border transition-all cursor-pointer bg-tethys-gold text-[#080B10] border-tethys-gold">
+                    ทั้งหมด (14)
                 </button>
-
-                <button id="btn-confirm-vote" type="button" onclick="confirmCategoryVote()" disabled
-                    class="w-full sm:w-auto px-8 py-3.5 bg-tethys-gold text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/20 transition-all flex items-center justify-center gap-2 disabled:opacity-35 disabled:pointer-events-none">
-                    <i data-lucide="lock" class="w-4 h-4"></i>
-                    <span id="btn-confirm-text">เลือกผู้เข้าชิงเพื่อยืนยันโหวต</span>
+                <button type="button" data-filter="image" onclick="setWinnerFilter('image')" class="filter-btn px-4 py-2 text-xs font-bold border transition-all cursor-pointer bg-tethys-surface/90 text-tethys-muted border-tethys-border hover:border-tethys-gold/50 hover:text-white">
+                    ตัวละคร / เนื้อเรื่อง / ดีไซน์
                 </button>
-
-                <button id="btn-next" type="button" onclick="navigateCategory(1)"
-                    class="w-full sm:w-auto px-5 py-3 bg-tethys-surface/95 hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-xs sm:text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
-                    <span>สาขาถัดไป</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-tethys-gold"></i>
+                <button type="button" data-filter="youtube" onclick="setWinnerFilter('youtube')" class="filter-btn px-4 py-2 text-xs font-bold border transition-all cursor-pointer bg-tethys-surface/90 text-tethys-muted border-tethys-border hover:border-tethys-gold/50 hover:text-white">
+                    เพลง OST &amp; วิดีโอ
                 </button>
             </div>
         </section>
 
-        <section id="summary-section" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-8 flex-col justify-center animate-slide-up">
-            <div class="bg-tethys-surface/95 backdrop-blur-md p-6 sm:p-8 border border-tethys-border shadow-2xl relative overflow-hidden">
-                <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-tethys-gold to-transparent"></div>
-
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-tethys-border">
-                    <div>
-                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-tethys-gold text-[#080B10] text-xs font-extrabold uppercase mb-2">
-                            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-                            <span>VERIFIED BALLOT SUMMARY 2026</span>
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-                            สรุปรายชื่อผู้ชนะในใจของคุณ
-                        </h2>
-                        <p id="summary-voter-identity" class="text-xs sm:text-sm text-tethys-muted mt-1">
-                            Best of Wuthering Waves 2026 by Ku-Bot Factory
-                        </p>
-                    </div>
-                </div>
-
-                <div id="summary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 my-6"></div>
-
-                <div class="pt-5 border-t border-tethys-border flex flex-wrap items-center justify-between gap-3">
-                    <button type="button" onclick="backToCategories()"
-                        class="px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-xs sm:text-sm font-medium text-tethys-muted hover:text-white transition-colors flex items-center gap-2 cursor-pointer">
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                        <span>กลับไปหน้าโหวต</span>
-                    </button>
-
-                    <button type="button" onclick="copyBallotText()"
-                        class="px-5 py-2.5 bg-tethys-goldSoft hover:bg-tethys-gold/20 border border-tethys-gold/40 text-xs sm:text-sm font-semibold text-tethys-gold transition-colors flex items-center gap-2 cursor-pointer">
-                        <i data-lucide="copy" class="w-4 h-4"></i>
-                        <span>คัดลอกรายชื่อที่โหวต</span>
-                    </button>
-                </div>
-            </div>
-        </section>
+        <!-- WINNERS GRID -->
+        <section id="winners-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 animate-slide-up"></section>
     </main>
 
+    <!-- FULL IMAGE HOVER PREVIEW -->
     <div id="hover-full-preview" class="fixed z-50 pointer-events-none hidden transition-opacity duration-150 opacity-0">
         <div class="bg-[#0B0F17]/95 backdrop-blur-xl border border-tethys-gold p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.9)] max-w-[340px] sm:max-w-[440px]">
             <div class="relative overflow-hidden bg-black/80 flex items-center justify-center">
                 <img id="hover-preview-img" referrerpolicy="strict-origin-when-cross-origin" src="" alt="Full Preview" class="max-h-[380px] w-auto object-contain">
             </div>
             <div class="mt-2 px-1 flex items-center justify-between gap-2">
-                <span id="hover-preview-title" class="text-xs font-bold text-tethys-gold truncate">Nominee Name</span>
+                <span id="hover-preview-title" class="text-xs font-bold text-tethys-gold truncate">Winner Name</span>
                 <span class="text-[10px] uppercase tracking-wider text-tethys-muted shrink-0">Full Ratio</span>
             </div>
         </div>
     </div>
 
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- โมดอลและสคริปต์ทั้งหมดคงเดิมตามต้นฉบับ -->
-    <div id="google-auth-modal" onclick="if(event.target===this) closeAuthGateModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-        <div class="bg-tethys-surface border border-tethys-gold/45 max-w-md w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
-            <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
-            <div class="p-6 sm:p-7">
-                <div class="flex items-start justify-between gap-3 mb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-check" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-tethys-gold">ANTI-SPAM VERIFICATION</div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">ยืนยันตัวตนด้วย Google</h3>
-                        </div>
-                    </div>
-                    <button type="button" onclick="closeAuthGateModal()" class="w-8 h-8 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-tethys-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <div class="p-4 bg-tethys-bg/90 border border-tethys-border text-xs text-slate-200 leading-relaxed space-y-2">
-                    <p class="font-semibold text-tethys-gold">เงื่อนไขการลงคะแนนโหวต (1 บัญชี Google = 1 สิทธิ์โหวต)</p>
-                    <ul class="list-disc pl-4 space-y-1 text-tethys-muted">
-                        <li>ระบบจะผูกผลการโหวตทั้งหมด 14 สาขาเข้ากับรหัสบัญชี Google ของคุณโดยตรง</li>
-                        <li>หากบัญชีนี้เคยยืนยันผลโหวตไปแล้ว ระบบจะโหลดสถานะเดิมและไม่อนุญาตให้โหวตซ้ำ</li>
-                        <li>เราใช้รหัสบัญชี Google เพื่อผูกผลโหวต และแสดงชื่อ รูปโปรไฟล์ และอีเมลในหน้าเว็บของคุณ</li>
-                    </ul>
-                </div>
-                <div class="mt-5 flex flex-col items-center justify-center">
-                    <div id="gis-button-container" class="w-full flex items-center justify-center min-h-[44px]"></div>
-                    <p id="gis-load-message" class="hidden text-center text-xs text-tethys-muted">กำลังโหลด Google Sign-In…</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="prevote-warning-modal" onclick="if(event.target===this) closePreVoteWarningModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
-        <div class="bg-tethys-surface border border-tethys-gold/45 max-w-lg w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
-            <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
-            <div class="p-6 sm:p-7">
-                <div class="flex items-start justify-between gap-3 mb-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-tethys-goldSoft border border-tethys-gold/35 text-tethys-gold flex items-center justify-center shrink-0">
-                            <i data-lucide="shield-alert" class="w-5 h-5"></i>
-                        </div>
-                        <div>
-                            <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-tethys-gold">IMPORTANT NOTICE</div>
-                            <h3 class="text-lg sm:text-xl font-bold text-white">คำเตือนก่อนเริ่มโหวต</h3>
-                        </div>
-                    </div>
-                    <button type="button" onclick="closePreVoteWarningModal()" class="w-8 h-8 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-tethys-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer">
-                        <i data-lucide="x" class="w-4 h-4"></i>
-                    </button>
-                </div>
-                <div class="p-4 bg-tethys-bg/90 border border-tethys-gold/25 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-2">
-                    <p class="font-semibold text-tethys-gold">หลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้</p>
-                    <p class="text-tethys-muted text-xs leading-relaxed">เมื่อคุณกดยืนยันผลโหวตในแต่ละหมวดหมู่ ระบบจะล็อกคำตอบของสาขานั้นทันที กรุณาตรวจสอบผู้เข้าชิงให้แน่ใจก่อนกดปุ่มยืนยันโหวต</p>
-                </div>
-                <label class="mt-5 flex items-start gap-3 p-3.5 bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 cursor-pointer select-none transition-colors">
-                    <input id="chk-acknowledge-warning" type="checkbox" onchange="toggleStartConfirmBtn()" class="mt-0.5 w-4 h-4 accent-[#F5C542] cursor-pointer">
-                    <span class="text-xs sm:text-sm text-white leading-snug">ฉันรับทราบว่าหลังจากกดปุ่มยืนยันในแต่ละสาขาแล้ว จะไม่สามารถแก้ไขโหวตได้</span>
-                </label>
-                <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5">
-                    <button type="button" onclick="closePreVoteWarningModal()" class="w-full sm:w-auto px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border text-xs sm:text-sm font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">ยกเลิก</button>
-                    <button id="btn-accept-warning" type="button" onclick="acceptWarningAndStart()" disabled class="w-full sm:w-auto px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/20 transition-all disabled:opacity-35 disabled:pointer-events-none cursor-pointer">รับทราบและเริ่มโหวต</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- YOUTUBE MODAL -->
     <div id="youtube-preview-modal" onclick="if(event.target===this) closeYouTubeModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
         <div class="bg-tethys-surface border border-tethys-gold/45 max-w-3xl w-full overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.95)] relative animate-slide-up">
             <div class="h-1 bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
             <div class="px-5 py-4 border-b border-tethys-border flex items-center justify-between gap-3">
                 <div class="min-w-0">
                     <div id="yt-modal-category" class="category-font text-xs font-bold uppercase tracking-[0.16em] text-tethys-gold">CATEGORY NAME</div>
-                    <h3 id="yt-modal-title" class="text-sm sm:text-lg font-bold text-white truncate mt-0.5">Nominee Title</h3>
+                    <h3 id="yt-modal-title" class="text-sm sm:text-lg font-bold text-white truncate mt-0.5">Winner Title</h3>
                 </div>
                 <button type="button" onclick="closeYouTubeModal()" class="w-9 h-9 shrink-0 bg-tethys-bg hover:bg-tethys-surfaceElevated border border-tethys-border hover:border-tethys-gold/40 text-tethys-muted hover:text-white flex items-center justify-center transition-colors cursor-pointer">
                     <i data-lucide="x" class="w-4 h-4"></i>
@@ -464,311 +246,83 @@
                     <span>เปิดดูบน YouTube</span>
                     <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                 </a>
-                <div class="w-full sm:w-auto flex items-center gap-2.5">
-                    <button type="button" onclick="closeYouTubeModal()" class="flex-1 sm:flex-none px-4 py-2.5 bg-tethys-bg hover:bg-tethys-surface border border-tethys-border text-xs font-semibold text-tethys-muted hover:text-white transition-colors cursor-pointer">ปิดหน้าต่าง</button>
-                    <button type="button" id="yt-modal-vote-btn" onclick="selectFromYouTubeModal()" class="flex-1 sm:flex-none px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-                        <span id="yt-modal-vote-btn-text">เลือกโหวตรายการนี้</span>
-                    </button>
-                </div>
+                <button type="button" onclick="closeYouTubeModal()" class="w-full sm:w-auto px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide transition-all cursor-pointer">
+                    ปิดหน้าต่าง
+                </button>
             </div>
         </div>
     </div>
 
-    <footer class="border-t border-tethys-border/70 bg-black/50 py-4">
-        <div class="max-w-[1560px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-tethys-muted">
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <footer class="border-t border-tethys-border/70 bg-black/50 py-4 mt-10">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-tethys-muted">
             <p>© 2026 <span class="text-tethys-gold font-semibold">Best of Wuthering Waves</span> by Ku-Bot Factory</p>
-            <p>Wuthering Waves Community Awards 2026</p>
+            <p>Wuthering Waves Community Awards 2026 • Official Winners</p>
         </div>
     </footer>
 
+    <!-- โหลด ballot-config.js เพื่อให้ดึงรูปภาพและลิงก์ YouTube ของผู้ชนะอัตโนมัติ (ถ้ามีไฟล์นี้อยู่) -->
     <script src="./ballot-config.js"></script>
     <script>
-        // กำหนดเวลาล็อกปิดโหวต: 31 ธันวาคม 2569 (2026) เวลา 23:59 น. (ประเทศไทย, UTC+7)
-        const VOTING_CLOSES_AT = new Date('2026-12-31T23:59:00+07:00').getTime();
-        let votingCountdownTimer = null;
+        const WINNERS_LIST = [
+            { category: 'Best Resonator Gameplay', winner: 'Hiyuki', type: 'image' },
+            { category: 'Best Resonator Design', winner: 'Denia', type: 'image' },
+            { category: 'Best Story', winner: 'ดวงดารานำทางสุดขอบฟ้า', type: 'image' },
+            { category: 'Best NPC', winner: 'Nivora', type: 'image' },
+            { category: 'Best Map Design', winner: 'สถาบันสตาร์ทอร์ช', type: 'image' },
+            { category: 'Best Boss Design', winner: 'Sigillum', type: 'image' },
+            { category: 'Best Boss Fight gameplay', winner: "Aleph-1's Creation", type: 'image' },
+            { category: 'Best Vocal In-Game OST', winner: 'A Small Miracle', type: 'youtube' },
+            { category: 'Best Story OST', winner: "Voyaging Star's Farewell", type: 'youtube' },
+            { category: 'Best BGM OST', winner: 'Happiness in Tiny Hands', type: 'youtube' },
+            { category: 'Best Boss OST', winner: 'Tainted Notes, Fractured Verses', type: 'youtube' },
+            { category: 'Best Resonator EP', winner: 'Aemeath - Paper Plane', type: 'youtube' },
+            { category: 'Best Resonator Showcase', winner: 'Aemeath — GRADUATION SHOW', type: 'youtube' },
+            { category: 'Best Meme', winner: 'Potential Girl', type: 'image' }
+        ];
 
-        // ชดเชยเวลาให้ตรงกับเวลากลาง (UTC+7 / Asia/Bangkok) โดยไม่ขึ้นกับนาฬิกาเครื่องผู้ใช้
-        let serverTimeOffsetMs = 0;
+        let currentFilter = 'all';
 
-        function getSyncedNow() {
-            return Date.now() + serverTimeOffsetMs;
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .replace(/[—–-]/g, '-')
+                .replace(/\s+/g, ' ')
+                .trim();
         }
 
-        async function syncThailandTime() {
-            const timeSources = [
-                async () => {
-                    const res = await fetch('https://worldtimeapi.org/api/timezone/Asia/Bangkok', { cache: 'no-store' });
-                    if (!res.ok) throw new Error('worldtimeapi failed');
-                    const data = await res.json();
-                    return typeof data.unixtime === 'number'
-                        ? data.unixtime * 1000
-                        : new Date(data.datetime).getTime();
-                },
-                async () => {
-                    const res = await fetch('https://timeapi.io/api/time/current/zone?timeZone=Asia/Bangkok', { cache: 'no-store' });
-                    if (!res.ok) throw new Error('timeapi failed');
-                    const data = await res.json();
-                    return new Date(data.dateTime + '+07:00').getTime();
-                },
-                async () => {
-                    const res = await fetch(window.location.href, { method: 'HEAD', cache: 'no-store' });
-                    const dateHeader = res.headers.get('date');
-                    if (!dateHeader) throw new Error('No Date header');
-                    return new Date(dateHeader).getTime();
-                }
-            ];
-
-            for (const fetchTime of timeSources) {
-                try {
-                    const reqStart = Date.now();
-                    const serverNow = await fetchTime();
-                    const reqEnd = Date.now();
-                    if (Number.isFinite(serverNow)) {
-                        const estimatedClientTime = (reqStart + reqEnd) / 2;
-                        serverTimeOffsetMs = serverNow - estimatedClientTime;
-                        updateVotingCountdown();
-                        return true;
-                    }
-                } catch (_) {
-                    // ข้ามไปลองแหล่งถัดไป
-                }
-            }
-            return false;
-        }
-
-        function isVotingOpen() {
-            return getSyncedNow() < VOTING_CLOSES_AT;
-        }
-
-        function requireVotingOpen() {
-            if (isVotingOpen()) return true;
-            showToast('ปิดโหวตแล้ว (ล็อกปิดโหวตเมื่อ 31 ธันวาคม 2569 เวลา 23:59 น. UTC+7)', 'error');
-            showLandingView();
-            return false;
-        }
-
-        function updateVotingCountdown() {
-            const box = document.getElementById('voting-countdown-box');
-            if (!box) return;
-            const heading = document.getElementById('voting-countdown-heading');
-            const display = document.getElementById('voting-countdown');
-            const note = document.getElementById('voting-countdown-note');
-            const remaining = VOTING_CLOSES_AT - getSyncedNow();
-
-            if (remaining <= 0) {
-                heading.textContent = 'ปิดระบบโหวตแล้ว';
-                display.textContent = 'ล็อกปิดโหวตเรียบร้อยแล้ว';
-                note.textContent = 'ปิดโหวตเมื่อ 31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7)';
-                if (votingCountdownTimer) {
-                    clearInterval(votingCountdownTimer);
-                    votingCountdownTimer = null;
-                }
-                return;
+        // จับคู่ข้อมูลสื่อ (รูปภาพ / YouTube) จาก CATEGORIES ใน ballot-config.js
+        function findMediaFromConfig(categoryTitle, winnerName, fallbackType) {
+            if (typeof CATEGORIES === 'undefined' || !Array.isArray(CATEGORIES)) {
+                return { type: fallbackType, thaiTitle: '', media: '', youtubeUrl: '' };
             }
 
-            const totalSeconds = Math.floor(remaining / 1000);
-            const days = Math.floor(totalSeconds / 86400);
-            const hours = Math.floor((totalSeconds % 86400) / 3600);
-            const minutes = Math.floor((totalSeconds % 3600) / 60);
-            const seconds = totalSeconds % 60;
-            const pad = value => String(value).padStart(2, '0');
-            display.textContent = days > 0
-                ? `${days} วัน ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
-                : `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-            heading.textContent = 'ปิดระบบโหวตในอีก';
-            note.textContent = '31 ธันวาคม 2569 เวลา 23:59 น. (UTC+7 / เวลามาตรฐานไทย)';
-        }
+            const targetCat = normalizeText(categoryTitle);
+            const targetWinner = normalizeText(winnerName);
 
-        const STORAGE_KEY_SESSION = 'ww2026_google_id_token';
-        let googleIdToken = null;
-        let signInRequest = 0;
-        let pendingVote = null;
+            const catObj = CATEGORIES.find(c => normalizeText(c.title) === targetCat);
+            if (!catObj) {
+                return { type: fallbackType, thaiTitle: '', media: '', youtubeUrl: '' };
+            }
 
-        let demoState = {
-            currentUser: null,
-            currentCategoryIndex: 0,
-            hasAcknowledgedWarning: false,
-            votes: {},
-            draftSelections: {}
-        };
-
-        function requestBallot(token, selection) {
-            return fetch('/api/votes', {
-                method: selection ? 'POST' : 'GET',
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    ...(selection && { 'Content-Type': 'application/json' })
-                },
-                body: selection ? JSON.stringify(selection) : undefined
-            });
-        }
-
-        function initGoogleIdentityServices() {
-            if (!window.google?.accounts?.id) return;
-
-            google.accounts.id.initialize({
-                client_id: GOOGLE_CLIENT_ID,
-                callback: handleGoogleCredentialResponse,
-                auto_select: false,
-                cancel_on_tap_outside: true
+            const nomObj = (catObj.nominees || []).find(n => {
+                const nName = normalizeText(n.name);
+                return nName === targetWinner || nName.includes(targetWinner) || targetWinner.includes(nName);
             });
 
-            if (!document.getElementById('google-auth-modal').classList.contains('hidden')) {
-                openAuthGateModal();
-            }
-        }
-
-        function handleGoogleCredentialResponse(response) {
-            return applySignedInUser(response.credential);
-        }
-
-        async function applySignedInUser(token, restoringSession = false) {
-            const request = ++signInRequest;
-            let record;
-            try {
-                const response = await requestBallot(token);
-                if (request !== signInRequest) return;
-                if (response.status === 401) {
-                    if (restoringSession) sessionStorage.removeItem(STORAGE_KEY_SESSION);
-                    showToast('กรุณาเข้าสู่ระบบด้วย Google อีกครั้ง', 'error');
-                    return;
-                }
-                if (!response.ok) throw new Error('Ballot could not be loaded');
-                record = await response.json();
-            } catch {
-                if (request === signInRequest) {
-                    showToast('โหลดข้อมูลโหวตไม่สำเร็จ กรุณาลองใหม่', 'error');
-                }
-                return;
-            }
-            if (request !== signInRequest) return;
-
-            const userObj = record.user;
-            googleIdToken = token;
-            demoState.currentUser = userObj;
-            demoState.currentCategoryIndex = 0;
-            demoState.draftSelections = {};
-            demoState.votes = record.votes;
-            demoState.hasAcknowledgedWarning = Object.keys(record.votes).length > 0;
-            try {
-                sessionStorage.setItem(STORAGE_KEY_SESSION, token);
-            } catch {}
-
-            closeAuthGateModal();
-            updateAuthUI();
-            updateProgressUI();
-
-            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
-            if (lockedCount === CATEGORIES.length) {
-                showToast(`บัญชี ${userObj.email} โหวตครบทั้ง 14 สาขาแล้ว กำลังแสดงใบสรุปผลโหวต`, 'info');
-                showSummaryView();
-            } else if (lockedCount > 0) {
-                showToast(`ยินดีต้อนรับกลับ ${userObj.name} • โหลดประวัติโหวตเดิม (${lockedCount}/14 สาขา) แล้ว`, 'success');
-                showLandingView();
-            } else {
-                showToast(`ยืนยันตัวตนด้วยบัญชี ${userObj.email} สำเร็จ`, 'success');
-                showLandingView();
-            }
-        }
-
-        function signOutGoogleUser() {
-            signInRequest++;
-            googleIdToken = null;
-            if (window.google && google.accounts && google.accounts.id) {
-                try { google.accounts.id.disableAutoSelect(); } catch (_) {}
-            }
-            demoState.currentUser = null;
-            demoState.votes = {};
-            demoState.draftSelections = {};
-            demoState.hasAcknowledgedWarning = false;
-            demoState.currentCategoryIndex = 0;
-
-            try {
-                sessionStorage.removeItem(STORAGE_KEY_SESSION);
-            } catch (_) {}
-
-            updateAuthUI();
-            updateProgressUI();
-            showToast('ออกจากระบบบัญชี Google เรียบร้อยแล้ว', 'info');
-            showLandingView();
-        }
-
-        function openAuthGateModal() {
-            const modal = document.getElementById('google-auth-modal');
-            const gisContainer = document.getElementById('gis-button-container');
-            const gisLoadMessage = document.getElementById('gis-load-message');
-
-            gisContainer.innerHTML = '';
-            if (window.google?.accounts?.id) {
-                gisLoadMessage.classList.add('hidden');
-                google.accounts.id.renderButton(gisContainer, {
-                    theme: 'filled_black',
-                    size: 'large',
-                    shape: 'rectangular',
-                    text: 'signin_with',
-                    width: 320,
-                    locale: 'th'
-                });
-            } else {
-                gisLoadMessage.classList.remove('hidden');
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeAuthGateModal() {
-            const modal = document.getElementById('google-auth-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function updateAuthUI() {
-            const user = demoState.currentUser;
-            const headerChip = document.getElementById('header-user-chip');
-            const headerSigninBtn = document.getElementById('header-signin-btn');
-            const landingTitle = document.getElementById('landing-auth-title');
-            const landingDesc = document.getElementById('landing-auth-desc');
-            const switchBtn = document.getElementById('btn-landing-switch-account');
-
-            if (user) {
-                headerSigninBtn.classList.add('hidden');
-                headerChip.classList.remove('hidden');
-                headerChip.classList.add('flex');
-                document.getElementById('header-user-name').textContent = user.name;
-                const avatarEl = document.getElementById('header-user-avatar');
-                avatarEl.src = user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=080B10&color=F5C542`;
-
-                landingTitle.textContent = `ยืนยันตัวตนแล้ว: ${user.name}`;
-                landingDesc.textContent = `ผูกสิทธิ์โหวตกับบัญชี ${user.email} (1 บัญชี / 1 สิทธิ์)`;
-                switchBtn.classList.remove('hidden');
-            } else {
-                headerChip.classList.add('hidden');
-                headerChip.classList.remove('flex');
-                headerSigninBtn.classList.remove('hidden');
-
-                landingTitle.textContent = '1 บัญชี Google / 1 สิทธิ์โหวต';
-                landingDesc.textContent = 'กรุณาเข้าสู่ระบบด้วยบัญชี Google เพื่อยืนยันตัวตนก่อนเริ่มลงคะแนน';
-                switchBtn.classList.add('hidden');
-            }
-        }
-
-        function requireGoogleAuth() {
-            if (!demoState.currentUser) {
-                showToast('กรุณา Sign in with Google ก่อนดำเนินการโหวต', 'error');
-                openAuthGateModal();
-                return false;
-            }
-            return true;
+            return {
+                type: catObj.type || fallbackType,
+                thaiTitle: catObj.thaiTitle || '',
+                media: nomObj?.media || '',
+                youtubeUrl: nomObj?.youtubeUrl || nomObj?.youtubeId || ''
+            };
         }
 
         function extractYouTubeId(input) {
             if (!input) return '';
             const str = String(input).trim();
             if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str;
-
             try {
                 const url = new URL(str);
                 if (url.hostname.includes('youtu.be')) {
@@ -778,7 +332,6 @@
                 if (url.hostname.includes('youtube.com') || url.hostname.includes('youtube-nocookie.com')) {
                     const vParam = url.searchParams.get('v');
                     if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
-
                     const pathMatch = url.pathname.match(/\/(?:embed|shorts|live|v)\/([a-zA-Z0-9_-]{11})/);
                     if (pathMatch) return pathMatch[1];
                 }
@@ -792,17 +345,10 @@
         function resolveYouTubeEmbedData(rawVideoOrUrl) {
             const videoId = extractYouTubeId(rawVideoOrUrl);
             if (!videoId) return { videoId: '', embedUrl: '', watchUrl: '', thumbUrl: '' };
-
-            const params = new URLSearchParams({
-                autoplay: '1',
-                rel: '0',
-                playsinline: '1'
-            });
-
+            const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1' });
             if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
                 params.set('origin', window.location.origin);
             }
-
             return {
                 videoId,
                 embedUrl: `https://www.youtube.com/embed/${videoId}?${params.toString()}`,
@@ -819,450 +365,153 @@
             return url;
         }
 
-        function handleImageError(imgEl, originalUrl, nomineeName) {
-            if (!imgEl || imgEl.dataset.fallbackDone === 'true') return;
+        function escapeAttr(str) {
+            return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
 
+        function handleImageError(imgEl, originalUrl, winnerName) {
+            if (!imgEl || imgEl.dataset.fallbackDone === 'true') return;
             const cleanUrl = getCleanWikiaUrl(originalUrl);
             if (cleanUrl && cleanUrl !== originalUrl && imgEl.src !== cleanUrl && !imgEl.dataset.triedClean) {
                 imgEl.dataset.triedClean = 'true';
                 imgEl.src = cleanUrl;
                 return;
             }
-
             imgEl.dataset.fallbackDone = 'true';
             imgEl.style.display = 'none';
-
             const parent = imgEl.parentElement;
             if (parent && !parent.querySelector('.image-fallback-emblem')) {
                 const fallbackDiv = document.createElement('div');
-                fallbackDiv.className = 'image-fallback-emblem w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-[#131924] to-[#080B10]';
+                fallbackDiv.className = 'image-fallback-emblem w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-b from-[#131924] to-[#080B10]';
                 fallbackDiv.innerHTML = `
-                    <div class="w-10 h-10 bg-tethys-goldSoft border border-tethys-gold/35 flex items-center justify-center mb-2 text-tethys-gold font-bold text-sm">
-                        WW
+                    <div class="w-12 h-12 bg-tethys-goldSoft border border-tethys-gold/40 flex items-center justify-center mb-2.5 text-tethys-gold">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
                     </div>
-                    <div class="text-[10px] font-semibold text-tethys-muted line-clamp-2 leading-tight">${nomineeName || 'Nominee'}</div>
-                    <div class="text-[9px] text-tethys-gold/60 mt-1">Image Unavailable</div>
+                    <div class="text-xs font-bold text-tethys-gold line-clamp-2">${winnerName}</div>
                 `;
                 parent.appendChild(fallbackDiv);
+                lucide.createIcons();
             }
         }
 
-        let activeYouTubeModalData = null;
-
-        function openYouTubeModal(categoryId, categoryTitle, rawVideoOrUrl, nomineeName) {
-            const yt = resolveYouTubeEmbedData(rawVideoOrUrl);
-            activeYouTubeModalData = { categoryId, categoryTitle, videoId: yt.videoId, nomineeName };
-
-            const modal = document.getElementById('youtube-preview-modal');
-            const wrapper = document.getElementById('yt-modal-player-wrapper');
-            const isLocked = !!demoState.votes[categoryId]?.locked;
-            const isSelected = isLocked
-                ? demoState.votes[categoryId].nominee === nomineeName
-                : demoState.draftSelections[categoryId] === nomineeName;
-
-            document.getElementById('yt-modal-category').textContent = categoryTitle;
-            document.getElementById('yt-modal-title').textContent = nomineeName;
-            document.getElementById('yt-modal-external-link').href = yt.watchUrl || 'https://www.youtube.com';
-
-            if (yt.embedUrl) {
-                wrapper.innerHTML = `
-                    <iframe
-                        class="w-full h-full"
-                        src="${yt.embedUrl}"
-                        title="${nomineeName.replace(/"/g, '&quot;')}"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
-                `;
-            } else {
-                wrapper.innerHTML = `
-                    <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center text-tethys-muted text-xs sm:text-sm">
-                        <span>ไม่พบรหัสวิดีโอ YouTube ที่ถูกต้อง สามารถกดปุ่มเปิดดูบน YouTube ด้านล่างได้</span>
-                    </div>
-                `;
-            }
-
-            const voteBtn = document.getElementById('yt-modal-vote-btn');
-            const voteBtnText = document.getElementById('yt-modal-vote-btn-text');
-
-            if (isLocked) {
-                voteBtn.disabled = true;
-                voteBtn.className = 'flex-1 sm:flex-none px-5 py-2.5 bg-tethys-bg border border-tethys-border text-tethys-muted font-semibold text-xs cursor-not-allowed flex items-center justify-center gap-2';
-                voteBtnText.textContent = isSelected ? 'ยืนยันโหวตรายการนี้แล้ว' : 'สาขานี้ถูกล็อกผลโหวตแล้ว';
-            } else {
-                voteBtn.disabled = false;
-                voteBtn.className = 'flex-1 sm:flex-none px-6 py-2.5 bg-tethys-gold hover:bg-tethys-goldBright text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/25 transition-all flex items-center justify-center gap-2 cursor-pointer';
-                voteBtnText.textContent = isSelected ? 'เลือกไว้แล้ว' : 'เลือกโหวตรายการนี้';
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closeYouTubeModal() {
-            const modal = document.getElementById('youtube-preview-modal');
-            const wrapper = document.getElementById('yt-modal-player-wrapper');
-            wrapper.innerHTML = '';
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            activeYouTubeModalData = null;
-        }
-
-        function selectFromYouTubeModal() {
-            if (!activeYouTubeModalData) return;
-            const { categoryId, nomineeName } = activeYouTubeModalData;
-            closeYouTubeModal();
-            selectNominee(categoryId, nomineeName);
-            showToast(`เลือก "${nomineeName}" เรียบร้อยแล้ว กดปุ่มยืนยันด้านล่างเพื่อล็อกโหวต`, 'info');
-        }
-
-        async function initApp() {
-            initGoogleIdentityServices();
-            window.addEventListener('load', initGoogleIdentityServices);
-
-            updateAuthUI();
-            updateProgressUI();
-            showLandingView();
-            updateVotingCountdown();
-            await syncThailandTime();
-            if (!votingCountdownTimer && isVotingOpen()) {
-                votingCountdownTimer = setInterval(updateVotingCountdown, 1000);
-            }
-            setInterval(syncThailandTime, 5 * 60 * 1000);
-            lucide.createIcons();
-
-            let token;
-            try {
-                token = sessionStorage.getItem(STORAGE_KEY_SESSION);
-            } catch {}
-            if (token) await applySignedInUser(token, true);
-        }
-
-        function renderLandingCategoriesGrid() {
-            const grid = document.getElementById('landing-categories-grid');
-            grid.innerHTML = '';
-
-            CATEGORIES.forEach((cat, idx) => {
-                const tile = document.createElement('div');
-                tile.className = 'square-category-tile static-tile w-[112px] sm:w-[126px] md:w-[136px] bg-tethys-surface/95 backdrop-blur-sm border border-tethys-border p-3 flex flex-col items-center justify-center text-center select-none';
-                tile.innerHTML = `
-                    <div class="w-full h-full flex flex-col items-center justify-center gap-1.5 overflow-hidden">
-                        <div class="category-font text-xs font-semibold text-tethys-muted leading-tight">Best of</div>
-                        <div class="category-font text-xs font-bold text-white leading-snug line-clamp-3">${cat.tileTopic}</div>
-                    </div>
-                `;
-                grid.appendChild(tile);
+        function setWinnerFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isActive = btn.dataset.filter === filter;
+                btn.className = isActive
+                    ? 'filter-btn px-4 py-2 text-xs font-bold border transition-all cursor-pointer bg-tethys-gold text-[#080B10] border-tethys-gold'
+                    : 'filter-btn px-4 py-2 text-xs font-bold border transition-all cursor-pointer bg-tethys-surface/90 text-tethys-muted border-tethys-border hover:border-tethys-gold/50 hover:text-white';
             });
+            renderWinners();
         }
 
-        function showLandingView() {
-            hideHoverPreview();
-            document.getElementById('voting-section').classList.add('hidden');
-            document.getElementById('voting-section').classList.remove('flex');
-            document.getElementById('summary-section').classList.add('hidden');
-            document.getElementById('summary-section').classList.remove('flex');
-
-            const landingSec = document.getElementById('landing-section');
-            landingSec.classList.remove('hidden');
-            landingSec.classList.add('flex');
-
-            renderLandingCategoriesGrid();
-
-            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
-            const googleSignInBtn = document.getElementById('btn-landing-google-signin');
-            const startBtn = document.getElementById('btn-landing-start');
-            const continueBtn = document.getElementById('btn-landing-continue');
-            const continueText = document.getElementById('btn-landing-continue-text');
-
-            if (!demoState.currentUser) {
-                googleSignInBtn.classList.remove('hidden');
-                googleSignInBtn.classList.add('flex');
-                startBtn.classList.add('hidden');
-                startBtn.classList.remove('flex');
-                continueBtn.classList.add('hidden');
-                continueBtn.classList.remove('flex');
-            } else {
-                googleSignInBtn.classList.add('hidden');
-                googleSignInBtn.classList.remove('flex');
-
-                if (lockedCount > 0 || demoState.hasAcknowledgedWarning) {
-                    startBtn.classList.add('hidden');
-                    startBtn.classList.remove('flex');
-                    continueBtn.classList.remove('hidden');
-                    continueBtn.classList.add('flex');
-                    continueText.textContent = lockedCount === CATEGORIES.length
-                        ? 'ดูสรุปผลโหวตทั้งหมด'
-                        : `ดำเนินการโหวตต่อ (${lockedCount} / ${CATEGORIES.length})`;
-                } else {
-                    startBtn.classList.remove('hidden');
-                    startBtn.classList.add('flex');
-                    continueBtn.classList.add('hidden');
-                    continueBtn.classList.remove('flex');
-                }
-            }
-
-            lucide.createIcons();
-        }
-
-        function openPreVoteWarningModal() {
-            const chk = document.getElementById('chk-acknowledge-warning');
-            const btn = document.getElementById('btn-accept-warning');
-            chk.checked = false;
-            btn.disabled = true;
-
-            const modal = document.getElementById('prevote-warning-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            lucide.createIcons();
-        }
-
-        function closePreVoteWarningModal() {
-            const modal = document.getElementById('prevote-warning-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function toggleStartConfirmBtn() {
-            const checked = document.getElementById('chk-acknowledge-warning').checked;
-            document.getElementById('btn-accept-warning').disabled = !checked;
-        }
-
-        function handleStartVotingClick() {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            openPreVoteWarningModal();
-        }
-
-        function handleContinueVotingClick() {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
-            if (lockedCount === CATEGORIES.length) {
-                showSummaryView();
-            } else {
-                enterVotingInterface();
-            }
-        }
-
-        function acceptWarningAndStart() {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            demoState.hasAcknowledgedWarning = true;
-            closePreVoteWarningModal();
-            enterVotingInterface();
-        }
-
-        function enterVotingInterface() {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            document.getElementById('landing-section').classList.add('hidden');
-            document.getElementById('landing-section').classList.remove('flex');
-            document.getElementById('summary-section').classList.add('hidden');
-            document.getElementById('summary-section').classList.remove('flex');
-
-            const votingSec = document.getElementById('voting-section');
-            votingSec.classList.remove('hidden');
-            votingSec.classList.add('flex');
-
-            renderCurrentCategory();
-        }
-
-        function updateProgressUI() {
-            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
-            const total = CATEGORIES.length;
-            const pct = Math.round((lockedCount / total) * 100);
-
-            document.getElementById('global-progress-bar').style.width = `${pct}%`;
-            document.getElementById('header-progress-text').textContent = `${lockedCount} / ${total}`;
-        }
-
-        function renderCurrentCategory() {
-            hideHoverPreview();
-            const cat = CATEGORIES[demoState.currentCategoryIndex];
-            const isLocked = !!demoState.votes[cat.id]?.locked;
-            const currentSelection = isLocked
-                ? demoState.votes[cat.id].nominee
-                : (demoState.draftSelections[cat.id] || '');
-
-            document.getElementById('category-step-badge').textContent = `สาขาที่ ${demoState.currentCategoryIndex + 1} / ${CATEGORIES.length}`;
-            document.getElementById('category-title').textContent = cat.title;
-
-            const statusBadge = document.getElementById('category-status-badge');
-            if (isLocked) {
-                statusBadge.textContent = 'ยืนยันแล้ว';
-                statusBadge.className = 'px-2.5 py-0.5 bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-semibold text-emerald-400';
-                document.getElementById('category-subtitle').textContent = `${cat.thaiTitle} • สาขานี้ถูกล็อกผลการโหวตเรียบร้อยแล้ว`;
-            } else {
-                statusBadge.textContent = 'เปิดโหวต';
-                statusBadge.className = 'px-2.5 py-0.5 bg-tethys-surface/90 border border-tethys-border text-[11px] font-semibold text-tethys-gold';
-                document.getElementById('category-subtitle').textContent = cat.type === 'youtube'
-                    ? `${cat.thaiTitle} • กดเล่นวิดีโอ/เพลงเพื่อรับฟังก่อนโหวต จากนั้นกดยืนยันด้านล่าง`
-                    : `${cat.thaiTitle} • ชี้ที่ภาพเพื่อดูภาพเต็ม คลิกเลือกผู้เข้าชิงและกดยืนยันด้านล่าง`;
-            }
-
-            const grid = document.getElementById('nominees-grid');
+        function renderWinners() {
+            const grid = document.getElementById('winners-grid');
             grid.innerHTML = '';
 
-            if (cat.type === 'image') {
-                if (cat.nominees.length === 5) {
-                    grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 max-w-6xl mx-auto';
-                } else {
-                    grid.className = 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5';
+            const items = WINNERS_LIST
+                .map((item, idx) => ({ ...item, order: idx + 1, meta: findMediaFromConfig(item.category, item.winner, item.type) }))
+                .filter(item => currentFilter === 'all' || item.meta.type === currentFilter);
+
+            items.forEach(item => {
+                const isYT = item.meta.type === 'youtube';
+                const yt = isYT ? resolveYouTubeEmbedData(item.meta.youtubeUrl) : null;
+                const cleanImg = !isYT ? getCleanWikiaUrl(item.meta.media) : '';
+
+                const card = document.createElement('article');
+                card.className = `winner-card group bg-tethys-surface/95 backdrop-blur-sm border border-tethys-gold/35 overflow-hidden flex flex-col relative ${isYT && yt?.videoId ? 'cursor-pointer' : ''}`;
+
+                if (isYT && yt?.videoId) {
+                    card.onclick = () => openYouTubeModal(item.category, item.meta.youtubeUrl, item.winner);
                 }
 
-                cat.nominees.forEach((nom, idx) => {
-                    const isSelected = currentSelection === nom.name;
-                    const primaryImgUrl = getCleanWikiaUrl(nom.media);
-
-                    const card = document.createElement('div');
-                    card.onclick = () => selectNominee(cat.id, nom.name);
-                    card.className = `archive-card group bg-tethys-surface/95 border border-tethys-border overflow-hidden flex flex-col select-none ${
-                        isSelected ? 'selected-card' : ''
-                    } ${isLocked ? 'locked-card cursor-not-allowed' : 'cursor-pointer'} ${
-                        isLocked && !isSelected ? 'opacity-45' : ''
-                    }`;
-
-                    card.innerHTML = `
-                        <div class="relative w-full aspect-square bg-[#080B10] overflow-hidden image-hover-target">
-                            <img
-                                src="${primaryImgUrl}"
-                                alt="${nom.name}"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                loading="lazy"
-                                onerror="handleImageError(this, '${nom.media.replace(/'/g, "\\'")}', '${nom.name.replace(/'/g, "\\'")}')"
-                                class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F141D] via-transparent to-black/30 pointer-events-none"></div>
-
-                            <div class="absolute top-2.5 right-2.5 pointer-events-none">
-                                <div class="w-6 h-6 flex items-center justify-center transition-all ${
-                                    isSelected
-                                        ? 'bg-tethys-gold text-[#080B10] scale-105 shadow-lg'
-                                        : 'bg-black/65 border border-white/20 text-transparent'
-                                }">
-                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                let mediaHtml = '';
+                if (isYT) {
+                    mediaHtml = `
+                        <div class="relative w-full aspect-video bg-black overflow-hidden">
+                            ${yt?.thumbUrl
+                                ? `<img src="${yt.thumbUrl}" alt="${escapeAttr(item.winner)}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300" />`
+                                : `<div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#151C28] to-[#080B10] text-tethys-gold"><i data-lucide="music" class="w-10 h-10"></i></div>`
+                            }
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F141D] via-black/15 to-black/35 pointer-events-none"></div>
+                            ${yt?.videoId ? `
+                                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                                    <div class="w-11 h-11 bg-tethys-gold/95 group-hover:bg-tethys-goldBright group-hover:scale-110 text-[#080B10] shadow-[0_0_24px_rgba(245,197,66,0.65)] flex items-center justify-center transition-all">
+                                        <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                    </div>
                                 </div>
-                            </div>
-                        </div>
-
-                        <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
-                            <div class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug" title="${nom.name}">
-                                ${nom.name}
-                            </div>
-
-                            <div class="pt-2 border-t border-tethys-border/80 flex items-center justify-between text-[10px]">
-                                <span class="text-tethys-muted">
-                                    ${isSelected ? (isLocked ? 'ล็อกโหวตแล้ว' : 'เลือกไว้แล้ว') : 'ผู้เข้าชิง'}
-                                </span>
-                                <span class="card-action-label text-tethys-gold font-semibold flex items-center gap-0.5">
-                                    <span>${isSelected ? 'เลือกแล้ว' : 'เลือก'}</span>
-                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                                </span>
+                            ` : ''}
+                            <div class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-tethys-gold text-[#080B10] text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow">
+                                <i data-lucide="trophy" class="w-3 h-3"></i>
+                                <span>Winner</span>
                             </div>
                         </div>
                     `;
+                } else {
+                    mediaHtml = `
+                        <div class="relative w-full aspect-[4/3] bg-[#080B10] overflow-hidden image-hover-target">
+                            ${cleanImg
+                                ? `<img src="${cleanImg}" alt="${escapeAttr(item.winner)}" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" onerror="handleImageError(this, '${escapeAttr(item.meta.media)}', '${escapeAttr(item.winner)}')" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />`
+                                : `<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#131924] to-[#080B10] text-tethys-gold p-4"><i data-lucide="trophy" class="w-10 h-10 mb-2"></i></div>`
+                            }
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F141D] via-transparent to-black/30 pointer-events-none"></div>
+                            <div class="absolute top-2.5 left-2.5 px-2 py-0.5 bg-tethys-gold text-[#080B10] text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1 shadow">
+                                <i data-lucide="trophy" class="w-3 h-3"></i>
+                                <span>Winner</span>
+                            </div>
+                        </div>
+                    `;
+                }
 
+                card.innerHTML = `
+                    <div class="h-[2px] w-full bg-gradient-to-r from-tethys-goldDark via-tethys-gold to-tethys-goldDark"></div>
+                    ${mediaHtml}
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="category-font text-[11px] font-bold uppercase tracking-wider text-tethys-gold">
+                                    ${item.category}
+                                </span>
+                                <span class="text-[10px] font-bold text-tethys-muted shrink-0">#${String(item.order).padStart(2, '0')}</span>
+                            </div>
+                            ${item.meta.thaiTitle ? `<div class="text-[11px] text-tethys-muted mb-2">${item.meta.thaiTitle}</div>` : ''}
+                            <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+                                ${item.winner}
+                            </h2>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-tethys-border/80 flex items-center justify-between text-[11px]">
+                            <span class="text-tethys-muted flex items-center gap-1">
+                                <i data-lucide="${isYT ? 'youtube' : 'award'}" class="w-3.5 h-3.5 text-tethys-gold"></i>
+                                <span>${isYT ? (yt?.videoId ? 'คลิกเพื่อรับชมวิดีโอ' : 'ผู้ชนะสาขาเพลง / วิดีโอ') : 'ผู้ชนะอย่างเป็นทางการ'}</span>
+                            </span>
+                            ${isYT && yt?.videoId ? `<span class="text-tethys-gold font-bold flex items-center gap-0.5">เปิดดู <i data-lucide="arrow-right" class="w-3 h-3"></i></span>` : ''}
+                        </div>
+                    </div>
+                `;
+
+                if (!isYT && cleanImg) {
                     const imgBox = card.querySelector('.image-hover-target');
                     const imgEl = card.querySelector('img');
                     imgBox.addEventListener('mouseenter', (e) => {
                         if (imgEl && imgEl.style.display !== 'none' && imgEl.complete && imgEl.naturalWidth > 0) {
-                            showHoverPreview(imgEl.src, nom.name, e);
+                            showHoverPreview(imgEl.src, item.winner, e);
                         }
                     });
-                    imgBox.addEventListener('mousemove', (e) => {
-                        positionHoverPreview(e);
-                    });
-                    imgBox.addEventListener('mouseleave', () => {
-                        hideHoverPreview();
-                    });
-
-                    grid.appendChild(card);
-                });
-            } else {
-                if (cat.nominees.length === 5) {
-                    grid.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 max-w-6xl mx-auto';
-                } else {
-                    grid.className = 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3.5';
+                    imgBox.addEventListener('mousemove', positionHoverPreview);
+                    imgBox.addEventListener('mouseleave', hideHoverPreview);
                 }
 
-                cat.nominees.forEach((nom, idx) => {
-                    const isSelected = currentSelection === nom.name;
-                    const yt = resolveYouTubeEmbedData(nom.youtubeUrl || nom.youtubeId);
+                grid.appendChild(card);
+            });
 
-                    const card = document.createElement('div');
-                    card.onclick = () => openYouTubeModal(cat.id, cat.title, nom.youtubeUrl || nom.youtubeId, nom.name);
-                    card.className = `archive-card group bg-tethys-surface/95 border border-tethys-border overflow-hidden flex flex-col cursor-pointer select-none ${
-                        isSelected ? 'selected-card' : ''
-                    } ${isLocked && !isSelected ? 'opacity-50' : ''}`;
-
-                    card.innerHTML = `
-                        <div class="relative w-full aspect-video bg-black overflow-hidden">
-                            <img
-                                src="${yt.thumbUrl}"
-                                alt="${nom.name}"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                loading="lazy"
-                                class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
-                            />
-                            <div class="absolute inset-0 bg-gradient-to-t from-[#0F141D] via-black/15 to-black/30 pointer-events-none"></div>
-
-                            <div class="absolute top-2.5 right-2.5 pointer-events-none">
-                                <div class="w-6 h-6 flex items-center justify-center transition-all ${
-                                    isSelected
-                                        ? 'bg-tethys-gold text-[#080B10] scale-105 shadow-lg'
-                                        : 'bg-black/65 border border-white/20 text-transparent'
-                                }">
-                                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
-                                </div>
-                            </div>
-
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                                <div class="w-10 h-10 bg-tethys-gold/95 group-hover:bg-tethys-goldBright group-hover:scale-110 text-[#080B10] shadow-[0_0_20px_rgba(245,197,66,0.6)] flex items-center justify-center transition-all">
-                                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-3 flex-1 flex flex-col justify-between gap-2.5">
-                            <h3 class="text-xs sm:text-sm font-bold text-white line-clamp-2 leading-snug" title="${nom.name}">${nom.name}</h3>
-
-                            <div class="pt-2 border-t border-tethys-border/80 flex items-center justify-between text-[10px]">
-                                <span class="text-tethys-muted">
-                                    ${isSelected ? (isLocked ? 'ล็อกโหวตแล้ว' : 'เลือกไว้แล้ว') : 'YouTube'}
-                                </span>
-                                <span class="card-action-label text-tethys-gold font-semibold flex items-center gap-0.5">
-                                    <span>ฟัง & โหวต</span>
-                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
-                                </span>
-                            </div>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-            }
-
-            document.getElementById('btn-prev').disabled = (stateIndex() === 0);
-            document.getElementById('btn-next').disabled = (stateIndex() === CATEGORIES.length - 1);
-
-            updateConfirmButtonState();
             lucide.createIcons();
-        }
-
-        function stateIndex() {
-            return demoState.currentCategoryIndex;
         }
 
         function showHoverPreview(imgSrc, title, event) {
             const box = document.getElementById('hover-full-preview');
-            const img = document.getElementById('hover-preview-img');
-            const label = document.getElementById('hover-preview-title');
-
-            img.src = imgSrc;
-            label.textContent = title;
-
+            document.getElementById('hover-preview-img').src = imgSrc;
+            document.getElementById('hover-preview-title').textContent = title;
             box.classList.remove('hidden');
             requestAnimationFrame(() => {
                 box.classList.remove('opacity-0');
@@ -1274,25 +523,14 @@
         function positionHoverPreview(event) {
             const box = document.getElementById('hover-full-preview');
             if (box.classList.contains('hidden')) return;
-
             const offset = 20;
             const boxRect = box.getBoundingClientRect();
-            const vw = window.innerWidth;
-            const vh = window.innerHeight;
-
             let left = event.clientX + offset;
             let top = event.clientY - (boxRect.height / 2);
-
-            if (left + boxRect.width > vw - 16) {
-                left = event.clientX - boxRect.width - offset;
-            }
+            if (left + boxRect.width > window.innerWidth - 16) left = event.clientX - boxRect.width - offset;
             if (left < 16) left = 16;
-
             if (top < 16) top = 16;
-            if (top + boxRect.height > vh - 16) {
-                top = vh - boxRect.height - 16;
-            }
-
+            if (top + boxRect.height > window.innerHeight - 16) top = window.innerHeight - boxRect.height - 16;
             box.style.left = `${left}px`;
             box.style.top = `${top}px`;
         }
@@ -1304,222 +542,56 @@
             box.classList.add('hidden');
         }
 
-        function selectNominee(categoryId, nomineeName) {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            if (demoState.votes[categoryId]?.locked) return;
-            demoState.draftSelections[categoryId] = nomineeName;
-            renderCurrentCategory();
-        }
+        function openYouTubeModal(categoryTitle, rawVideoOrUrl, winnerName) {
+            const yt = resolveYouTubeEmbedData(rawVideoOrUrl);
+            const modal = document.getElementById('youtube-preview-modal');
+            const wrapper = document.getElementById('yt-modal-player-wrapper');
 
-        function updateConfirmButtonState() {
-            const cat = CATEGORIES[demoState.currentCategoryIndex];
-            const isLocked = !!demoState.votes[cat.id]?.locked;
-            const draft = (demoState.draftSelections[cat.id] || '').trim();
-            const btn = document.getElementById('btn-confirm-vote');
-            const btnText = document.getElementById('btn-confirm-text');
+            document.getElementById('yt-modal-category').textContent = categoryTitle;
+            document.getElementById('yt-modal-title').textContent = winnerName;
+            document.getElementById('yt-modal-external-link').href = yt.watchUrl || 'https://www.youtube.com';
 
-            if (pendingVote?.user === demoState.currentUser) {
-                btn.disabled = true;
-                btnText.textContent = 'กำลังบันทึกโหวต…';
-            } else if (isLocked) {
-                btn.disabled = true;
-                btn.className = 'w-full sm:w-auto px-7 py-3.5 bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed';
-                btnText.textContent = 'ยืนยันและล็อกผลโหวตสาขานี้แล้ว';
-            } else if (draft.length > 0) {
-                btn.disabled = false;
-                btn.className = 'w-full sm:w-auto px-8 py-3.5 bg-tethys-gold hover:bg-tethys-goldBright active:scale-[0.98] text-[#080B10] font-extrabold text-xs sm:text-sm tracking-wide shadow-lg shadow-tethys-gold/25 transition-all flex items-center justify-center gap-2 cursor-pointer';
-                btnText.textContent = `ยืนยันโหวต "${draft}"`;
-            } else {
-                btn.disabled = true;
-                btn.className = 'w-full sm:w-auto px-7 py-3.5 bg-tethys-surface border border-tethys-border text-tethys-muted font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 opacity-50 cursor-not-allowed';
-                btnText.textContent = 'เลือกผู้เข้าชิงเพื่อยืนยันโหวต';
-            }
-        }
-
-        function navigateCategory(direction) {
-            const nextIdx = demoState.currentCategoryIndex + direction;
-            if (nextIdx >= 0 && nextIdx < CATEGORIES.length) {
-                demoState.currentCategoryIndex = nextIdx;
-                renderCurrentCategory();
-            }
-        }
-
-        async function confirmCategoryVote() {
-            if (!requireVotingOpen()) return;
-            if (!requireGoogleAuth()) return;
-            const user = demoState.currentUser;
-            const categoryIndex = demoState.currentCategoryIndex;
-            const cat = CATEGORIES[categoryIndex];
-            if (demoState.votes[cat.id]?.locked || pendingVote?.user === user) return;
-
-            const nominee = demoState.draftSelections[cat.id];
-            if (!nominee) {
-                showToast('กรุณาเลือกผู้เข้าชิงก่อนกดยืนยันโหวต', 'error');
-                return;
-            }
-
-            const submission = { user };
-            pendingVote = submission;
-            updateConfirmButtonState();
-            let vote;
-            let alreadyLocked;
-            try {
-                const response = await requestBallot(googleIdToken, { categoryId: cat.id, nominee });
-                if (demoState.currentUser !== user) return;
-                if (response.status === 401) {
-                    signOutGoogleUser();
-                    showToast('เซสชันหมดอายุ กรุณาเข้าสู่ระบบอีกครั้ง', 'error');
-                    openAuthGateModal();
-                    return;
-                }
-                alreadyLocked = response.status === 409;
-                if (!response.ok && !alreadyLocked) throw new Error('Vote could not be saved');
-                ({ vote } = await response.json());
-            } catch {
-                if (demoState.currentUser === user) {
-                    showToast('บันทึกโหวตไม่สำเร็จ กรุณาลองอีกครั้ง', 'error');
-                }
-                return;
-            } finally {
-                if (pendingVote === submission) pendingVote = null;
-                if (demoState.currentUser === user) updateConfirmButtonState();
-            }
-            if (demoState.currentUser !== user) return;
-
-            demoState.votes[cat.id] = vote;
-            delete demoState.draftSelections[cat.id];
-            updateProgressUI();
-            if (alreadyLocked) {
-                showToast(`บัญชีนี้ยืนยันโหวต "${vote.nominee}" ในสาขานี้แล้ว`, 'info');
-            } else {
-                showToast(`บันทึกและล็อกผลโหวต "${vote.nominee}" แล้ว`, 'success');
-            }
-
-            if (!document.getElementById('summary-section').classList.contains('hidden')) {
-                showSummaryView();
-                return;
-            }
-            if (document.getElementById('voting-section').classList.contains('hidden')) {
-                showLandingView();
-                return;
-            }
-            if (demoState.currentCategoryIndex !== categoryIndex) {
-                renderCurrentCategory();
-                return;
-            }
-
-            const lockedCount = CATEGORIES.filter(c => demoState.votes[c.id]?.locked).length;
-
-            if (lockedCount === CATEGORIES.length) {
-                showSummaryView();
-            } else {
-                let nextIdx = CATEGORIES.findIndex((c, i) => i > demoState.currentCategoryIndex && !demoState.votes[c.id]?.locked);
-                if (nextIdx === -1) {
-                    nextIdx = CATEGORIES.findIndex(c => !demoState.votes[c.id]?.locked);
-                }
-                if (nextIdx !== -1) {
-                    demoState.currentCategoryIndex = nextIdx;
-                }
-                renderCurrentCategory();
-            }
-        }
-
-        function toggleSummaryView() {
-            const summarySec = document.getElementById('summary-section');
-            if (summarySec.classList.contains('hidden')) {
-                showSummaryView();
-            } else {
-                backToCategories();
-            }
-        }
-
-        function showSummaryView() {
-            if (!requireGoogleAuth()) return;
-            hideHoverPreview();
-            document.getElementById('landing-section').classList.add('hidden');
-            document.getElementById('landing-section').classList.remove('flex');
-            document.getElementById('voting-section').classList.add('hidden');
-            document.getElementById('voting-section').classList.remove('flex');
-
-            const summarySec = document.getElementById('summary-section');
-            summarySec.classList.remove('hidden');
-            summarySec.classList.add('flex');
-
-            const voterInfoEl = document.getElementById('summary-voter-identity');
-            if (voterInfoEl && demoState.currentUser) {
-                voterInfoEl.textContent = `ผู้ลงคะแนน: ${demoState.currentUser.name} (${demoState.currentUser.email})`;
-            }
-
-            const list = document.getElementById('summary-list');
-            list.innerHTML = '';
-
-            CATEGORIES.forEach((cat, index) => {
-                const voteData = demoState.votes[cat.id];
-                const hasVoted = !!voteData?.locked;
-
-                const item = document.createElement('div');
-                item.className = `p-3.5 border flex items-center justify-between gap-3 ${
-                    hasVoted
-                        ? 'bg-tethys-bg/90 border-tethys-gold/35'
-                        : 'bg-tethys-bg/40 border-dashed border-tethys-border opacity-75'
-                }`;
-
-                item.innerHTML = `
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5 text-[11px] text-tethys-muted mb-0.5">
-                            <span class="category-font truncate">${cat.title}</span>
-                        </div>
-                        <div class="text-xs sm:text-sm font-bold ${hasVoted ? 'text-white' : 'text-tethys-muted italic'} truncate">
-                            ${hasVoted ? voteData.nominee : 'ยังไม่ได้โหวตสาขานี้'}
-                        </div>
-                    </div>
-                    ${hasVoted
-                        ? `<span class="shrink-0 w-7 h-7 bg-tethys-goldSoft text-tethys-gold flex items-center justify-center" title="Locked"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>`
-                        : `<button type="button" onclick="jumpToCategory(${index})" class="shrink-0 px-2.5 py-1 bg-tethys-surface hover:bg-tethys-surfaceElevated border border-tethys-gold/30 text-[11px] font-semibold text-tethys-gold cursor-pointer">ไปโหวต</button>`
-                    }
+            if (yt.embedUrl) {
+                wrapper.innerHTML = `
+                    <iframe
+                        class="w-full h-full"
+                        src="${yt.embedUrl}"
+                        title="${escapeAttr(winnerName)}"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
                 `;
-                list.appendChild(item);
-            });
+            } else {
+                wrapper.innerHTML = `<div class="w-full h-full flex items-center justify-center p-6 text-center text-tethys-muted text-sm">ไม่พบลิงก์วิดีโอ YouTube</div>`;
+            }
 
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
             lucide.createIcons();
         }
 
-        function jumpToCategory(index) {
-            demoState.currentCategoryIndex = index;
-            backToCategories();
+        function closeYouTubeModal() {
+            const modal = document.getElementById('youtube-preview-modal');
+            document.getElementById('yt-modal-player-wrapper').innerHTML = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
 
-        function backToCategories() {
-            if (!requireGoogleAuth()) return;
-            document.getElementById('landing-section').classList.add('hidden');
-            document.getElementById('landing-section').classList.remove('flex');
-            document.getElementById('summary-section').classList.add('hidden');
-            document.getElementById('summary-section').classList.remove('flex');
-
-            const votingSec = document.getElementById('voting-section');
-            votingSec.classList.remove('hidden');
-            votingSec.classList.add('flex');
-            renderCurrentCategory();
-        }
-
-        function copyBallotText() {
-            let lines = [
-                `🏆 Best of Wuthering Waves 2026 by Ku-Bot Factory`,
-                `------------------------------------------------`
+        function copyWinnersText() {
+            const lines = [
+                '🏆 ผู้ชนะ Best of Wuthering Waves 2026 by Ku-Bot Factory',
+                '------------------------------------------------',
+                ...WINNERS_LIST.map((item, idx) => `${idx + 1}. ${item.category} - ${item.winner}`)
             ];
-            CATEGORIES.forEach((cat, idx) => {
-                const ans = demoState.votes[cat.id]?.nominee || '(ยังไม่ได้โหวต)';
-                lines.push(`${idx + 1}. ${cat.title}: ${ans}`);
-            });
-
             const textArea = document.createElement('textarea');
             textArea.value = lines.join('\n');
             document.body.appendChild(textArea);
             textArea.select();
             try {
                 document.execCommand('copy');
-                showToast('คัดลอกสรุปรายชื่อที่โหวตลงคลิปบอร์ดแล้ว!', 'success');
+                showToast('คัดลอกรายชื่อผู้ชนะทั้ง 14 สาขาแล้ว!', 'success');
             } catch (e) {
                 showToast('ไม่สามารถคัดลอกข้อความได้', 'error');
             }
@@ -1529,23 +601,13 @@
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-
-            let colors = 'bg-tethys-surface border-tethys-gold/40 text-white';
-            let icon = 'info';
-            if (type === 'success') {
-                colors = 'bg-[#0E1318]/95 border-emerald-500/45 text-emerald-300';
-                icon = 'check-circle-2';
-            } else if (type === 'error') {
-                colors = 'bg-[#180E12]/95 border-rose-500/45 text-rose-300';
-                icon = 'alert-circle';
-            }
+            const colors = type === 'success'
+                ? 'bg-[#0E1318]/95 border-emerald-500/45 text-emerald-300'
+                : 'bg-[#180E12]/95 border-rose-500/45 text-rose-300';
+            const icon = type === 'success' ? 'check-circle-2' : 'alert-circle';
 
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium animate-slide-up ${colors}`;
-            toast.innerHTML = `
-                <i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i>
-                <span></span>
-            `;
-
+            toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 shrink-0"></i><span></span>`;
             toast.querySelector('span').textContent = message;
             container.appendChild(toast);
             lucide.createIcons();
@@ -1558,7 +620,7 @@
             }, 3000);
         }
 
-        window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('DOMContentLoaded', renderWinners);
     </script>
 </body>
 </html>
